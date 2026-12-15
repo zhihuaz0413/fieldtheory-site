@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldTheory — Find robotics suppliers in China</title>
+<meta name="description" content="Your robotics supply chain manager in China. Find manufacturers, compare quotes and coordinate samples and repeat orders with engineering support in Europe.">
+<meta name="theme-color" content="#006b53">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FieldTheory — Find robotics suppliers in China">
+<meta property="og:description" content="Find manufacturers, compare quotes and arrange samples for your robot with a sourcing team in China and Europe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23006b53'/%3E%3Cpath fill='white' d='M8 12L32 5v5L8 17zm0 8 20-6v5L8 25zm0 8 11-3v5L8 33z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182824;--muted:#576762;--line:#dfe6e3;--green:#006b53;--tint:#f3f8f6}
+body{margin:0;background:white;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(1140px,90%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.055em;line-height:1.08;font-weight:600;text-wrap:balance}
+h2{font-size:28px;letter-spacing:-.035em;line-height:1.2}
+h3{font-size:18px;letter-spacing:-.02em;line-height:1.3}
+p,footer{color:var(--muted);font-size:15px}
+a,summary{color:var(--green);font-weight:550;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ccd7d3;border-radius:8px;padding:10px 14px;min-width:0}
+button,summary,select{cursor:pointer}
+button,select,summary{font-size:14px;font-weight:550}
+button:hover,button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+.action,.primary,#tabs button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.action:hover,.primary:hover{background:#045744;color:white}
+:focus-visible{outline:3px solid #269e86;outline-offset:3px}
+[hidden]{display:none!important}
+.row,nav,header .wrap,.toolbar,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between,header .wrap{justify-content:space-between}
+header .wrap{min-height:76px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px;font-weight:700}
+.brand,nav a{text-decoration:none;color:var(--ink)}
+nav{font-size:14px;gap:24px}
+.intro{padding:clamp(38px,5vw,72px) 0;text-align:center}
+.kicker{font-weight:600;color:var(--green);font-size:14px;letter-spacing:.005em}
+.intro h1{font-size:clamp(32px,5.2vw,64px);margin-top:16px}
+.intro h1 span{display:block;color:var(--green)}
+.intro p{max-width:59ch;margin:22px auto 28px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;text-wrap:balance}
+.intro .row{justify-content:center;gap:20px}
+.intro a{font-size:14px}
+.intro .action{padding:13px 19px;font-size:15px}
+#lekiwi{scroll-margin-top:20px}
+#lekiwi .grid{margin:20px 0}
+#lekiwi .grid article{gap:4px}
+.component-links{margin:14px 0 18px;gap:8px}
+.component-links button{padding:6px 10px;color:var(--green);font-size:13px}
+#part-dialog{width:min(94%,570px)}
+#part-dialog h3{font-size:23px}
+#part-dialog h4{font-size:15px;margin:20px 0 6px}
+#part-request{color:var(--ink);font-size:17px;line-height:1.45;padding:14px 16px;border-left:3px solid var(--green);background:var(--tint)}
+#part-leads{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+#part-leads>div{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+#part-leads span{display:block;font-size:13px;color:var(--muted);font-weight:400}
+#part-dialog .privacy{margin:10px 0 18px}
+#part-dialog .row{gap:8px}
+#catalogue h2{font-size:24px}
+#catalogue>p{margin:8px 0 18px}
+.toolbar{flex-wrap:nowrap;gap:10px}
+.search{flex:1;min-width:0;position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+#search{width:100%;padding:15px 12px 15px 46px;border-radius:10px;background:var(--tint);border-color:var(--line);font-size:16px}
+#filter-toggle{padding:15px 18px}
+#options{padding:18px 0 0}
+#tabs{gap:6px;margin-bottom:14px}
+#tabs button{font-size:13px;padding:7px 11px;border-radius:20px}
+.tools{font-size:14px}
+input[type=checkbox]{accent-color:var(--green)}
+.result-bar{margin-top:22px;min-height:36px}
+#count{font-size:13px}
+#saved,#compare{padding:6px 10px;font-size:13px}
+#results article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 144px 78px;gap:22px;align-items:center;border-top:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}
+#results article:last-child{border-bottom:1px solid var(--line)}
+#results article p{font-size:14px}
+.product{border:0;padding:0;font-size:17px;text-align:left;font-weight:650;letter-spacing:-.02em}
+.product:after{content:" ›";color:var(--green)}
+.product:hover{background:none;text-decoration:underline}
+.cost{font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.cost a{text-decoration:none}
+.cost a:hover{text-decoration:underline}
+#results [data-save]{font-size:13px;padding:7px 12px}
+#more{display:block;margin:20px auto 0;border:none;color:var(--green)}
+#catalogue{padding-bottom:42px}
+#team{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:32px;border-radius:12px;background:var(--tint);margin-bottom:32px}
+#team p{margin:9px 0}
+#team button{padding:0;border:0;color:var(--green)}
+.fold{border-top:1px solid var(--line)}
+.fold>summary{list-style:none;padding:18px 0;color:var(--ink);font-size:16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:after{content:"+";float:right;color:var(--green)}
+.fold[open]>summary:after{content:"−"}
+.fold[open]{padding-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:16px 0}
+.grid article,.end,form,form label{display:grid;gap:10px;align-content:start}
+.map{width:100%;height:180px}
+small,.caution{color:var(--green)}
+.caption,.legend{margin:16px 0;font-size:14px}
+pre,.overflow{overflow:auto}
+dialog{width:min(920px,94%);max-height:90vh;color:inherit;border:0;border-radius:14px;padding:0 24px 24px}
+dialog::backdrop{background:#102d287a}
+.details-bar{position:sticky;top:0;z-index:1;background:white;padding:20px 0}
+#brief{width:min(540px,94%)}
+form,label{font-size:14px}
+form label{font-weight:550;gap:5px}
+form input,form select,textarea{font-size:16px;width:100%;font-weight:400;resize:vertical}
+form details label{margin-top:12px}
+.privacy{font-size:13px}
+#selection-note:empty{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:16px}
+th,td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:12px;min-width:175px;overflow-wrap:anywhere}
+th{position:sticky;left:0;background:var(--tint);min-width:100px}
+footer{font-size:13px;border-top:1px solid var(--line);padding:20px 0}
+@media(max-width:700px){
+ #results article{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:16px 0}
+ .cost{grid-row:1;grid-column:2;max-width:120px}
+ #results [data-save]{justify-self:end}
+ #team,.grid{grid-template-columns:1fr;gap:22px}
+ #team{padding:22px}
+ nav{gap:12px}nav a{display:none}
+ .brand{font-size:19px;gap:6px}
+ header .wrap{min-height:66px}
+ header button,#filter-toggle{padding:10px}
+ #search{padding-left:36px;font-size:16px}
+ .search svg{left:10px}
+ .toolbar{gap:6px}
+ .result-bar{gap:6px}
+ dialog{padding:0 15px 15px}
+ th{font-size:12px;min-width:78px}
+ th,td{padding:8px 5px}
+}
+#examples{scroll-margin-top:24px;margin:0 0 32px}
+#examples h2{margin-bottom:18px;font-size:24px}
+#examples .fold:last-child{border-bottom:1px solid var(--line)}
+#examples .fold>summary{display:grid;grid-template-columns:185px 1fr auto;gap:10px;align-items:center;color:var(--muted);font-size:15px;font-weight:400}
+#examples summary span{font-size:17px;font-weight:650;color:var(--ink)}
+#examples .fold>summary:after{font-size:22px;line-height:1}
+.case{padding:18px 0 4px}
+.case h3{margin-bottom:5px}
+.case p{max-width:78ch}
+.switches{margin:20px 0;gap:8px}
+.switches button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.switches label{display:flex;align-items:center;gap:8px}
+.case .finding{max-width:none;background:var(--tint);color:var(--ink);padding:14px 16px;border-left:3px solid var(--green)}
+#platform .grid{margin:20px 0}
+#platform h4{margin:0 0 6px;font-size:15px}
+.case .caption{font-size:13px;max-width:none}
+.case a,#team a{font-size:14px}
+#team strong{color:var(--ink)}
+#kits{gap:14px}
+#kits article{display:flex;flex-direction:column;min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px}
+#kits h3{font-size:17px;min-height:2.6em;margin:0}
+#kits .end{margin-top:auto}
+#kits p{font-size:14px;overflow-wrap:anywhere}#kits details p{margin-top:8px}
+#kits strong{font-size:24px;letter-spacing:-.04em}
+#kits .map{height:170px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px}
+.visible{background:#008371}.blind{background:#bac9d1}.body{background:#112638}.sensor{background:#ffbe48;border-radius:50%}
+@media(max-width:800px){
+ #examples .fold>summary{grid-template-columns:1fr auto;gap:4px}
+ #examples summary span{grid-column:1}
+ #examples .fold>summary:after{grid-column:2;grid-row:1/3}
+ #kits,#platform .grid{grid-template-columns:1fr}
+ #kits h3{min-height:0}
+ .switches button{font-size:13px;padding:9px}
+}
+#service{border-top:1px solid var(--line);padding:30px 0 44px}
+#service h2{font-size:24px}
+#steps{margin:24px 0 26px;gap:32px}
+#steps article{gap:6px}
+#steps small{font:600 13px/1.5 ui-monospace,monospace}
+#sample{background:var(--tint);border:0;padding:0 22px;border-radius:10px;scroll-margin-top:16px}
+#sample>summary{color:var(--green)}
+#sample .case{padding:4px 0 22px}
+#sample .finding,.leads article{background:white}
+.leads{gap:12px}
+.leads article{padding:16px;border:1px solid var(--line);border-radius:8px}
+.leads p{font-size:14px}
+#scope{margin-top:16px}
+.leads button{justify-self:start;color:var(--green);padding:6px 10px}
+#specified{margin-top:24px}
+#scope p,#terms p{margin-bottom:12px}
+#units{width:110px}
+#sample .switches label{flex-wrap:wrap}
+#sample .fold>summary,#sample>summary{padding-right:24px;position:relative}
+#sample .fold>summary:after,#sample>summary:after{position:absolute;right:0;top:18px}
+#brief .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#brief label{min-width:0}
+@media(max-width:800px){
+ nav a{display:none}
+ .intro h1{font-size:clamp(26px,8.2vw,48px);margin-top:12px}
+ .intro p{margin:14px auto 20px}
+ .intro .row{row-gap:10px}
+ .intro .action{padding:11px 14px}
+ .kicker{font-size:13px}
+ #steps,.leads{grid-template-columns:1fr;gap:18px}
+ #sample{padding:0 14px}
+}
+@media(max-width:420px){
+ #brief .pair{grid-template-columns:1fr}
+ .intro .row{gap:12px}
+ .intro a{font-size:13px}
+ .intro .action{font-size:14px;padding:11px 12px}
+ #part-dialog .row:not(.details-bar){display:grid}
+ #part-leads>div{padding:8px}
+}
+button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#006b53" d="M0 8 29 0v6L0 14zm0 9 24-7v6L0 23zm0 9 12-4v6L0 32z"/></svg>FieldTheory</a>
+<nav aria-label="Main"><a href="#service">How it works</a><a href="#catalogue">Hardware</a><a href="#examples">Examples</a><a href="#team">Our team</a><button class="action" id="start">Sourcing brief</button></nav></div></header>
+<main class="wrap">
+<section class="intro">
+  <div class="kicker">Your supply chain team in China</div>
+  <h1>You design the robot. <span>We source the parts.</span></h1>
+  <p>Start with a sketch, a specification or a parts list. Our team in Beijing and Shenzhen finds manufacturers, compares quotes and arranges samples for your build.</p>
+  <div class="row"><button class="action" id="find-supplier">Find a supplier →</button><a id="see-sample" href="#sample">View a sample shortlist ↓</a></div>
+</section>
+<dialog id="part-dialog" aria-labelledby="part-name">
+  <div class="row between details-bar"><h3 id="part-name"></h3><button id="close-part">Close</button></div>
+  <p id="part-request"></p>
+  <h4>What we check with suppliers</h4>
+  <p id="part-checks"></p>
+  <h4>Manufacturers we’d approach</h4>
+  <div id="part-leads"></div>
+  <p class="privacy">This example uses public product information. Compatibility, pricing and availability still need supplier confirmation.</p>
+  <div class="row">
+    <button class="action" id="part-add">Add to sourcing brief →</button>
+    <button id="part-enquiry">Sample enquiry · English / 中文 ↓</button>
+  </div>
+</dialog>
+<section id="service" aria-labelledby="offer-heading">
+  <h2 id="offer-heading">How we find your supplier</h2>
+  <div class="grid" id="steps">
+    <article><small>01</small><h3>Define the requirement</h3><p>Tell us what the robot needs to do, how many units you need and where they’ll go. We turn that into a specification you can approve.</p></article>
+    <article><small>02</small><h3>Compare supplier offers</h3><p>We request quotes in Chinese and give you a shortlist in English. Compare sample prices, minimum orders, lead times and driver support side by side.</p></article>
+    <article><small>03</small><h3>Test a sample</h3><p>We introduce you to the supplier and coordinate the sample. You buy directly. Our engineers can help test it on your robot before you place a larger order.</p></article>
+  </div>
+  <details id="sample" class="fold">
+    <summary>Sample supplier shortlist · 3D LiDAR for a warehouse robot</summary>
+    <div class="case">
+      <h3>“We need to map aisles in every direction. Which suppliers should we approach?”</h3>
+      <p>Our brief calls for a 360° 3D LiDAR with Ethernet and ROS 2 support. The team needs one sample in Munich, then ten units if the trial goes well.</p>
+      <div id="manufacturers" class="grid leads"></div>
+      <p class="finding">We’d request the same package from all three manufacturers, including cables, shipping to Munich and support for the first setup. We’d compare the sample and batch prices separately before recommending a supplier.</p>
+      <p class="caption" id="manufacturer-status"></p>
+      <button id="maker-download" class="primary">Download manufacturer shortlist ↓</button>
+    </div>
+    <details class="fold" id="specified">
+    <summary>Already picked a model? Compare three sellers for the E1R</summary>
+    <div class="case">
+      <h3>Where can we source LiDAR for a fleet of mobile robots?</h3>
+      <p>We’d ask the manufacturer about the deployment interface first, then compare the same configuration with two European sellers for delivery and local support.</p>
+      <div id="candidates" class="grid leads"></div>
+      <p id="lead-status" class="caption"></p>
+      <div class="tools switches">
+        <label>Use <select id="use-case"><option value="deployment">Robot deployment</option><option value="bench">Bench validation</option></select></label>
+        <label>Units <input type="number" id="units" min="1" max="9999" step="1" value="5" required></label>
+      </div>
+      <div class="row"><button class="primary" id="supplier-download">Download supplier comparison ↓</button><button id="sample-rfq">Supplier enquiry · English / 中文 ↓</button></div>
+      <details class="fold" id="scope">
+        <summary>Engineering check · What else goes in the quote?</summary>
+        <p>The E1R uses automotive Ethernet. For a robot with an RJ45 port, ask about the interface box and harness. RoboSense specifies its 3.5 m kit for debugging and validation only.</p>
+        <div class="finding" id="verdict" aria-live="polite"></div>
+        <div class="grid">
+          <article><h3>Supplier check</h3><p id="question"></p></article>
+          <article><h3>Driver check</h3><p>The manual describes ROS 2 support. Ask which firmware and driver versions the supplier has tested together on your host.</p></article>
+          <article><h3>Sample test</h3><p>Record a point cloud on one unit. Check timestamps, packet loss and recovery after a restart before ordering the batch.</p></article>
+        </div>
+        <p id="evidence" class="caption"></p>
+        <button id="sample-download">Download engineering notes ↓</button>
+      </details>
+    </div>
+  </details>
+  </details>
+  <details class="fold" id="terms">
+    <summary>How do fees and purchasing work?</summary>
+    <p>We agree a fixed search fee with you before contacting suppliers. It covers outreach, a comparison of replies and introductions. If no supplier meets your requirements, we document the gaps and suggest what to change. You approve any further search.</p>
+    <p>You pay the supplier directly for hardware. We quote ongoing order management and hands-on engineering separately.</p>
+  </details>
+</section>
+<section id="catalogue" aria-label="Hardware catalogue">
+<h2>Explore robotics hardware</h2>
+<p>Explore a supplier search for a component, or save parts from the catalogue to your brief.</p>
+<div class="row component-links" role="group" aria-label="Example component searches">
+  <button id="part-camera" aria-haspopup="dialog">Stereo camera →</button>
+  <button id="part-actuator" aria-haspopup="dialog">Joint actuator →</button>
+  <button id="part-gripper" aria-haspopup="dialog">Electric gripper →</button>
+</div>
+<div class="toolbar">
+  <div class="search">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="search" aria-label="Search hardware by part, manufacturer, interface or driver" placeholder="Search parts or drivers">
+  </div>
+  <button id="filter-toggle" aria-controls="options" aria-expanded="false">Filters</button>
+</div>
+<div id="options" hidden>
+<div class="row" id="tabs" role="group" aria-label="Category"></div>
+<div class="tools">
+<select id="sort" aria-label="Sort results"><option>Featured</option><option>GBP price ↑</option><option>Manufacturer</option></select>
+<label><input type="checkbox" id="priced"> Priced sensors</label>
+<label><input type="checkbox" id="drivers"> ROS 2 driver listed</label></div>
+</div>
+<div class="row between result-bar">
+  <p id="count" aria-live="polite"></p>
+  <div class="row"><button id="saved" hidden>Shortlist</button><button class="primary" id="compare" hidden>Compare</button></div>
+</div>
+<div id="results"></div><button id="more">Show more</button>
+</section>
+<section id="examples" aria-label="Reference builds">
+  <h2>What are you building?</h2>
+  <details id="lekiwi" class="fold">
+    <summary><span>LeKiwi</span>Source a mobile robot for collecting pick-and-place demonstrations</summary>
+    <div class="case">
+      <h3>What’s missing from the base kit?</h3>
+      <p>Suppose your lab wants to record a robot picking up objects around a home. A supplier lists a <a href="https://www.seeedstudio.com/Lekiwi-Kit-p-6501.html" target="_blank" rel="noreferrer">12 V LeKiwi base kit ↗</a>. The arm, onboard computer and cameras are separate purchases.</p>
+      <div class="grid">
+        <article><h3>Mobile base</h3><p>We’d check the quote against the parts list for three omni wheels, drive servos, printed parts and power hardware.</p></article>
+        <article><h3>Arm and cameras</h3><p>We’d ask which SO-101 arm parts you already own, then quote the missing items, a Raspberry Pi 5 and two USB cameras for wrist and workspace views.</p></article>
+        <article><h3>First recording</h3><p>We can help calibrate the arm in LeRobot, check both camera streams and replay a short demonstration before you order more units.</p></article>
+      </div>
+      <div class="row">
+        <button id="build-brief" class="primary">Start a LeKiwi brief →</button>
+        <button id="build-rfq">Sample enquiry · English / 中文 ↓</button>
+      </div>
+      <p class="caption">Open-source reference project by <a href="https://github.com/SIGRobotics-UIUC/LeKiwi" target="_blank" rel="noreferrer">SIGRobotics-UIUC ↗</a>. This sourcing example is based on the <a href="https://github.com/SIGRobotics-UIUC/LeKiwi/blob/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/BOM.md" target="_blank" rel="noreferrer">bill of materials ↗</a> and <a href="https://huggingface.co/docs/lerobot/en/lekiwi" target="_blank" rel="noreferrer">LeRobot guide ↗</a>. We haven’t tested this build or obtained a quote.</p>
+    </div>
+  </details>
+  <details id="humanoid" class="fold">
+    <summary><span>Humanoid robot</span>Choose a platform for collecting manipulation data</summary>
+    <div class="case">
+      <h3>Record a two-handed pick-and-place task</h3>
+      <p>Choose how the robot needs to move. Compare the hardware to order, the data to capture and the first test to run.</p>
+      <div class="row switches" id="motion" role="group" aria-label="Humanoid research setup">
+        <button data-platform="bench" aria-pressed="false">Fixed bench</button>
+        <button data-platform="mobile" aria-pressed="false">Wheeled base</button>
+        <button data-platform="walk" aria-pressed="true">Walking</button>
+      </div>
+      <div id="platform" aria-live="polite"></div>
+      <p class="caption">Planning example based on manufacturer documentation. Confirm hardware, SDK access and pricing with the supplier. We haven’t tested these configurations on a physical robot.</p>
+    </div>
+  </details>
+  <details id="designs" class="fold">
+    <summary><span>Warehouse AMR</span>Compare sensor costs and blind spots</summary>
+    <div class="case">
+      <h3>Where are the blind spots on a warehouse robot?</h3>
+      <p id="note"></p>
+      <div class="tools switches">
+        <label>View <select id="zone"><option value="rear">Reverse path</option><option value="front">Forward path</option><option value="all">All around</option></select></label>
+        <label>Target <select id="layer"><option value="obstacle_0.05m">5 cm high</option><option value="obstacle_0.3m">30 cm high</option><option value="planar">At sensor height</option></select></label>
+      </div>
+      <p class="finding" id="finding" aria-live="polite"></p>
+      <div class="grid" id="kits"></div>
+      <p class="caption"><b>Simulation · Robot faces right →</b> &nbsp; <i class="dot visible"></i> Visible &nbsp; <i class="dot blind"></i> Blind spot &nbsp; <i class="dot body"></i> Robot &nbsp; <i class="dot sensor"></i> Sensor &nbsp; Faded cells are outside the selected area.</p>
+      <details><summary>Simulation assumptions and limits</summary>
+        <p id="assumptions"></p>
+        <p>Nominal geometry excludes real-world detection errors. Check the closest blind spots on hardware before relying on a layout. This is not functional safety verification.</p>
+        <p>To model a different footprint with FieldTheory installed, edit the dimensions in metres and review the proposed mounts.</p>
+        <pre>python -m fieldtheory init projects/my-robot --length 0.9 --width 0.6 --height 0.4
+python -m fieldtheory report projects/my-robot</pre>
+      </details>
+    </div>
+  </details>
+</section>
+<section id="team">
+  <div>
+    <h3>Your team in China and Europe</h3>
+    <p>We’re an international team based in Beijing, Shenzhen, Munich and London with more than 10 years of experience in AI, robotics and autonomous driving.</p>
+    <p>Our colleagues in China follow up directly with suppliers. We bring you their answers in English, including what changed between quotes and what still needs confirmation.</p>
+  </div>
+  <div>
+    <h3>Engineering support for your purchase</h3>
+    <p>We check whether the quoted hardware fits your power, interface and software requirements. If you need help testing a sample, we can work with you on drivers, calibration, sensor synchronisation and data capture.</p>
+    <button id="software-link">Describe your setup →</button>
+  </div>
+</section>
+<dialog id="brief" aria-labelledby="brief-title">
+  <div class="row between details-bar"><h3 id="brief-title">Your sourcing brief</h3><button id="close-brief">Close</button></div>
+  <form id="project-form">
+      <p>Describe your project and download a brief to share with your team. Nothing is sent to FieldTheory.</p>
+      <label>What do you need?
+        <select id="need"><option>Find a supplier</option><option>Find a second manufacturer</option><option>Compare supplier quotes</option><option>Manage samples or repeat orders</option><option>Driver and SDK support</option><option>Sensor calibration and testing</option></select>
+      </label>
+      <label>Describe the task or part you need
+        <textarea id="task" required rows="3" placeholder="We need a compact 3D LiDAR for indoor mapping. It must fit under a 12 cm cover and connect over Ethernet."></textarea>
+      </label>
+      <div class="pair">
+        <label>Quantity (optional)<input id="quantity" placeholder="1 sample, then 20"></label>
+        <label>Deliver to (optional)<input id="destination" placeholder="Munich, Germany"></label>
+        <label>Needed by (optional)<input id="target-date" placeholder="Within 8 weeks"></label>
+        <label>Target budget (optional)<input id="constraints" placeholder="€900 per unit"></label>
+      </div>
+      <details id="brief-inputs"><summary>Add priorities and technical requirements</summary>
+      <label>What matters most? (optional)
+        <input id="decision" placeholder="Spare parts available in Europe">
+      </label>
+      <label>Existing hardware and software (optional)
+        <input id="setup" placeholder="Jetson Orin, RJ45 Ethernet, Ubuntu 22.04, ROS 2 Humble">
+      </label>
+      </details>
+      <p class="privacy" role="status" id="scope-note" hidden></p>
+      <p class="privacy" id="selection-note"></p>
+      <button class="action" type="submit">Download sourcing brief ↓</button>
+      <button type="button" id="ask-saved" hidden>Supplier enquiry · English / 中文 ↓</button>
+      <p class="privacy">Files stay on your device. Supplier enquiries include only selected parts and standard questions. Add quantities and delivery details before sending.</p>
+    </form>
+</dialog>
+<details id="method" class="fold">
+<summary>About prices, specifications and drivers</summary>
+<div class="grid">
+<article><h3>Sensor profiles</h3><p>Manufacturer specifications and registry assumptions under stated conditions. Open the evidence for each model before comparing ranges. Coverage estimates omit real-world detection failures and cannot establish functional safety.</p></article>
+<article><h3>Supplier listings</h3><p>Indicative GBP snapshots use 10 December 2026 exchange rates where converted. VAT treatment varies. Confirm the exact variant, stock, shipping, duties and lead time with the seller. No supplier affiliation is implied.</p></article>
+<article><h3>Software compatibility</h3><p>Driver links point to documentation or code. Confirm support for your hardware revision, operating system and ROS 2 release. A missing link means we have no driver on file. Hardware guides without a sensor profile are excluded from simulations.</p></article>
+</div></details>
+</main>
+<footer class="wrap">FieldTheory · Shortlists reset on reload · <a href="#">Back to top ↑</a></footer>
+<dialog id="details" aria-labelledby="title"><div class="row between details-bar"><h3 id="title"></h3><div class="row"><button id="export" class="primary">Export CSV</button><button id="close">Close</button></div></div><div id="body"></div></dialog>
+<noscript>Enable JavaScript to search the local directory and view coverage maps.</noscript>
+<script id="data" type="application/json">{"version":"0.1.0.dev0","sourcing":{"schema_version":1,"profile":"robosense_e1r","accessory":{"name":"E1R 3.5 m accessory kit","price_usd":100,"url":"https://store.robosense.ai/products/e1r-3-5m-accessory-kit"},"sdk":"https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/README.md","reviewed":"2026-12-14","checked":"2026-12-15","candidates":[{"name":"RoboSense","channel":"Manufacturer store","listing":"E1R · Device Only","url":"https://store.robosense.ai/products/e1r?variant=44418444623925","question":"Which interface and harness does RoboSense recommend for deployment?"},{"name":"QUADRUPED","channel":"European seller","listing":"SKU 1282 · LiDAR only","url":"https://www.quadruped.de/Robosense-E1R-Lidar-only_1","question":"Can you supply a sample and reserve the same revision for a follow-up order?"},{"name":"OpenELAB","channel":"European seller","listing":"RS-E1R · Sensor only","url":"https://openelab.de/products/robosense-e1r-solid-state-lidar","question":"Can you quote the sensor and accessories separately and confirm who handles returns?"}],"manufacturers":[{"profile":"livox_mid-360","url":"https://www.livoxtech.com/mid-360/specs","note":"The Mid-360 supports Ethernet and PTP clock synchronisation. Start here if the robot already uses PTP.","question":"Which cable and firmware support PTP on the sample and follow-up batch?","zh":"样品和后续批次需要什么线缆及固件版本才能支持 PTP 对时？"},{"profile":"robosense_airy","url":"https://store.robosense.ai/products/airy","note":"RoboSense lists 96- and 192-beam versions. Compare the 96-beam package first and check the cable cost.","question":"Can you quote the 96-beam model with its cable and confirm the ROS 2 driver version?","zh":"请提供 96 线版本及线缆的报价，并确认 ROS 2 驱动版本。"},{"profile":"hesai_jt128","url":"https://www.hesaitech.com/product/jt128/","note":"The product page covers JT128 and 64P. Specify JT128 and check the mounting drawing against the robot enclosure.","question":"Can you supply the JT128 mounting drawing, connector details and tested firmware revision?","zh":"请提供 JT128 的安装图、接口信息及已测试的固件版本。"}]},"components":{"camera":{"name":"Stereo depth camera","zh":"双目深度相机","request":"Find a depth camera that can see small objects on a table from our robot’s head mount.","checks":"We compare the usable depth range at your mounting height, cable options and ROS 2 driver support. We ask each supplier for a sample recording from a similar setup.","question":"What is the nearest usable depth at the proposed resolution? Please include sample data and the tested ROS 2 driver version.","question_zh":"在建议的分辨率下，最近有效测距是多少？请提供样例数据和已测试的 ROS 2 驱动版本。","leads":[["Orbbec","Gemini 335L","https://store.orbbec.com/products/gemini-335l"],["Percipio","FM855-E1","https://en.percipio.xyz/wp-content/uploads/sites/2/2023/07/FM855-E1-Specifications-V1.0.pdf"]]},"actuator":{"name":"Joint actuator","zh":"关节执行器","request":"Find a joint actuator for a mobile robot arm that repeatedly lifts objects from a workbench.","checks":"We ask for continuous torque at your operating speed, thermal limits and mounting drawings. We check whether the quote includes the controller, encoder and wiring.","question":"Please supply torque and speed curves, thermal limits, mounting drawings and the control protocol. Which electronics and cables are included?","question_zh":"请提供转矩转速曲线、温度限制、安装图纸和控制协议。报价包含哪些电子部件和线缆？","leads":[["MyActuator","RMD-X series","https://www.myactuator.com/"],["CubeMars","AK80-9 V3.0","https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"]]},"gripper":{"name":"Electric gripper","zh":"电动夹爪","request":"Find an electric gripper that can pick up small household objects without damaging them.","checks":"We compare jaw travel and controllable grip force for your objects. We ask for a grasp test and separate prices for fingertips, a wrist adapter and replacement pads.","question":"Can you demonstrate a grasp on our sample objects and confirm the force range, jaw travel, mounting pattern and cost of spare fingertips?","question_zh":"能否用我们的样品演示抓取，并确认夹持力范围、夹爪行程、安装孔位和备用指尖价格？","leads":[["DH-Robotics","PGE series","https://en.dh-robotics.com/product/pge"],["Inspire Robots","EG2-4B2","https://en.inspire-robots.com/wp-content/uploads/2025/01/Inspire-Robots-Products-Selection-Guide-V17.1.pdf#page=24"]]}},"evaluation":{"grid_step_m":0.1,"half_extent_m":2.0,"obstacle_heights_m":[0.05,0.3],"column_sample_step_m":0.01,"detection":{"object_width_m":0.05,"min_returns":2},"samples":1618,"layers":[{"name":"planar","obstacle_height_m":null},{"name":"obstacle_0.05m","obstacle_height_m":0.05},{"name":"obstacle_0.3m","obstacle_height_m":0.3}]},"zones":{"front":25,"rear":16,"top":17,"bottom":24},"budget":1000,"robot":"0.9 × 0.6 × 0.4 m","genres":[{"id":"lidar","name":"LiDAR","status":"listed","blurb":"Laser scanners for mapping, navigation and obstacle detection, from low-cost 2D units to 3D and safety-rated scanners.","count":17},{"id":"camera","name":"Depth cameras","status":"listed","blurb":"Stereo and time-of-flight cameras that see low and overhanging obstacles a planar scanner misses.","count":9},{"id":"proximity","name":"Proximity sensors","status":"listed","blurb":"Small, cheap ultrasonic and time-of-flight sensors for close range, cliffs and blind spots.","count":5},{"id":"imu","name":"IMUs","status":"coming","blurb":"Motion sensors for odometry and localisation. Many depth cameras and 3D LiDARs carry one built in; standalone IMUs are being added to the catalogue.","count":0},{"id":"compute","name":"Computing units","status":"coming","blurb":"The robot's onboard computer for perception and AI models. Embedded GPU and NPU boards are being added to the catalogue.","count":0}],"products":[{"check":"DFRobot lists a kit under SEN0547. Confirm the sensor revision and included leads with the seller.","check_url":"https://www.dfrobot.com/product-2610.html","reviewed":"2026-12-14","amount":119.0,"currency":"USD","package":null,"range_source":"https://files.waveshare.com/wiki/D500-LiDAR-Kit/LDROBOT_STL-19P_Datasheet_EN_v1.0(1).pdf","driver":"ldlidar_stl_ros2 (official LDROBOT org; STL-19P not named in README)","driver_url":"https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2","driver_notes":"README lists LD06, LD19, STL-27L; 'ROS2 foxy version and above'; not archived; LDROBOT sensors page calls the D500 kit 'ROS/ROS2 compatible'","interface":"UART, 230400 baud","sync":null,"near":null,"far":"black target, 4% reflectivity (lowest stated); 12 m at white 80%","listing":"https://dfrobot.com/product-2610.html","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"LDROBOT LiDAR Sensor STL-19P Datasheet (hosted by Waveshare)","url":"https://files.waveshare.com/wiki/D500-LiDAR-Kit/LDROBOT_STL-19P_Datasheet_EN_v1.0(1).pdf","revision":"V1.0, 2023-09-28","accessed":"2026-12-12"},{"kind":"manufacturer","title":"LDROBOT sensors page","url":"https://www.ldrobot.com/sensors","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ldlidar_stl_ros2 GitHub repository (ldrobotSensorTeam org; fetch served cached copy dated 2026-10-21)","url":"https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"DFRobot: DTOF STL-19P Laser LiDAR Sensor Kit (12m), SKU SEN0547","url":"https://dfrobot.com/product-2610.html","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"ldrobot_stl-19p","genre":"lidar","sub":"2D LiDAR","maker":"LDROBOT","model":"STL-19P","china":true,"specs":["360° view","0.03–8 m"],"gbp":92.02,"url":"https://files.waveshare.com/wiki/D500-LiDAR-Kit/LDROBOT_STL-19P_Datasheet_EN_v1.0(1).pdf","safety":null},{"check":"Select the S2 variant. Its 30 m headline assumes 90% reflectivity. Use the 10 m figure for a 10% reflective target.","check_url":"https://www.slamtec.com/en/s2/","reviewed":"2026-12-14","amount":413.18,"currency":"USD","package":null,"range_source":"https://bucket-download.slamtec.com/4a5f962943b5140f97ae3b7fab7ed9bdf2adee11/SLAMTEC_rplidar_datasheet_S2_v2.0_en.pdf","driver":"sllidar_ros2 (official)","driver_url":"https://github.com/Slamtec/sllidar_ros2","driver_notes":"Slamtec org; supports S2 and S2E among others; ROS 2 rolling, humble, galactic, foxy listed; not archived","interface":"TTL UART, 3.3 V logic, 1 Mbaud, 8N1","sync":null,"near":"low end of measuring range; spec page states blind range 0.05 m","far":"black object, 10% reflection (lowest stated); 30 m at white 90%","listing":"https://www.robotshop.com/products/rplidar-s2-360-laser-scanner-30-m","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"SLAMTEC RPLIDAR S2 Low-cost 360 Degree Laser Range Scanner, Introduction and Datasheet (model S2M1-R2)","url":"https://bucket-download.slamtec.com/4a5f962943b5140f97ae3b7fab7ed9bdf2adee11/SLAMTEC_rplidar_datasheet_S2_v2.0_en.pdf","revision":"Rev 2.0, 2023-05-04","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Slamtec RPLIDAR S2 specification page (fetch served cached copy dated 2026-12-11)","url":"https://www.slamtec.com/en/s2/spec","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Slamtec RPLIDAR S2 product page","url":"https://www.slamtec.com/en/S2","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"sllidar_ros2 GitHub repository (Slamtec org; fetch served cached copy dated 2026-09-24)","url":"https://github.com/Slamtec/sllidar_ros2","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"RobotShop US: RPlidar S2 360° Laser Scanner (30 m), SKU RB-Rpk-20","url":"https://www.robotshop.com/products/rplidar-s2-360-laser-scanner-30-m","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"slamtec_rplidar_s2","genre":"lidar","sub":"2D LiDAR","maker":"Slamtec","model":"RPLIDAR S2","china":true,"specs":["360° view","0.05–10 m"],"gbp":319.5,"url":"https://bucket-download.slamtec.com/4a5f962943b5140f97ae3b7fab7ed9bdf2adee11/SLAMTEC_rplidar_datasheet_S2_v2.0_en.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":422.92,"currency":"USD","package":null,"range_source":"https://cdn.robotshop.com/media/y/ydl/rb-ydl-09/pdf/ydlidar-tg30-360-laser-scanner-30-m-datasheet.pdf","driver":"ydlidar_ros2_driver (official; TG30 not named in README)","driver_url":"https://github.com/YDLIDAR/ydlidar_ros2_driver","driver_notes":"YDLIDAR org; 'humble' branch for Humble, Jazzy and later; humble branch has params/TG.yaml (lidar_type 0, baudrate 512000, sample_rate 20); not archived","interface":"USB Type-C and PH2.0-5P UART, 512000 bps","sync":null,"near":"datasheet; YDLIDAR SDK table states 0.05~30 m","far":"80% reflectivity (only reflectivity stated)","listing":"https://www.robotshop.com/products/ydlidar-tg30-360-laser-scanner-30-m","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"YDLIDAR TG30 DATASHEET, DOC# 01.13.000007 (hosted by RobotShop)","url":"https://cdn.robotshop.com/media/y/ydl/rb-ydl-09/pdf/ydlidar-tg30-360-laser-scanner-30-m-datasheet.pdf","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"YDLidar-SDK model table, doc/Dataset.md (YDLIDAR GitHub)","url":"https://raw.githubusercontent.com/YDLIDAR/YDLidar-SDK/master/doc/Dataset.md","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ydlidar_ros2_driver GitHub repository (YDLIDAR org; fetch served cached copy dated 2026-10-20)","url":"https://github.com/YDLIDAR/ydlidar_ros2_driver","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"RobotShop US: YDLIDAR TG30 360° Laser Scanner (30 m)","url":"https://www.robotshop.com/products/ydlidar-tg30-360-laser-scanner-30-m","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"ydlidar_tg30","genre":"lidar","sub":"2D LiDAR","maker":"YDLIDAR","model":"TG30","china":true,"specs":["360° view","0.1–30 m"],"gbp":327.03,"url":"https://cdn.robotshop.com/media/y/ydl/rb-ydl-09/pdf/ydlidar-tg30-360-laser-scanner-30-m-datasheet.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":1200.0,"currency":"USD","package":null,"range_source":"https://www.hokuyo-aut.jp/search/single.php?serial=167","driver":"urg_node (community)","driver_url":"https://github.com/ros-drivers/urg_node","driver_notes":"no Hokuyo-run driver found; ros-drivers org; ROS 2 branches ros2-devel (Kilted/Rolling) and jazzy (Humble/Jazzy); README covers UST-20LX and other Ethernet-based lasers; calibrate_time parameter; not archived","interface":"Ethernet 100BASE-TX","sync":"synchronous output (photocoupler open-collector)","near":null,"far":"10% diffuse reflectance (lowest stated); 10 m on white Kent sheet; 'max detection distance 30 m'","listing":"https://acroname.com/products/R359-UST-10LX.html","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Hokuyo UST-10LX product page (official specification table)","url":"https://www.hokuyo-aut.jp/search/single.php?serial=167","revision":null,"accessed":"2026-12-12"},{"kind":"community","title":"urg_node GitHub repository (ros-drivers org; ROS community-maintained, not a Hokuyo document)","url":"https://github.com/ros-drivers/urg_node","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"Acroname: Hokuyo UST-10LX Scanning Laser Rangefinder with Ethernet (R359-UST-10LX)","url":"https://acroname.com/products/R359-UST-10LX.html","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"hokuyo_ust-10lx","genre":"lidar","sub":"2D LiDAR","maker":"Hokuyo","model":"UST-10LX","china":false,"specs":["270° view","0.06–4 m"],"gbp":927.93,"url":"https://www.hokuyo-aut.jp/search/single.php?serial=167","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":1965.38,"currency":"GBP","package":null,"range_source":"https://www.sick.com/media/pdf/8/48/148/dataSheet_TIM781-2174101_1096807_en.pdf","driver":"sick_scan_xd (official; TiM7xx not maintained after V3.9)","driver_url":"https://raw.githubusercontent.com/SICKAG/sick_scan_xd/develop/README.md","driver_notes":"SICKAG org; sick_tim_7xx.launch.py example; README says maintenance and support from SICK stopped; current supported-device table omits TiM; ROS 2 Humble/Jazzy/Kilted","interface":"Ethernet TCP/IP (M12 4-pin female)","sync":null,"near":"low end of working range 0.05–25 m","far":"10% remission (lowest stated); working range up to 25 m, reflectivity for 25 m not stated","listing":"https://uk.rs-online.com/web/p/light-detection-and-ranging/2856814","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"SICK Data sheet TiM781-2174101 (part no. 1096807)","url":"https://www.sick.com/media/pdf/8/48/148/dataSheet_TIM781-2174101_1096807_en.pdf","revision":"2026-08-04 (print timestamp; no revision number)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"sick_scan_xd README, develop branch (SICKAG GitHub; fetch served cached copy dated 2026-11-17)","url":"https://raw.githubusercontent.com/SICKAG/sick_scan_xd/develop/README.md","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"RS Components UK, stock no. 285-6814, TIM781-2174101 (fetch served cached copy dated 2026-10-18)","url":"https://uk.rs-online.com/web/p/light-detection-and-ranging/2856814","revision":null,"accessed":"2026-12-12"}],"id":"sick_tim781","genre":"lidar","sub":"2D LiDAR","maker":"SICK","model":"TiM781","china":false,"specs":["270° view","0.05–8 m"],"gbp":1965.38,"url":"https://www.sick.com/media/pdf/8/48/148/dataSheet_TIM781-2174101_1096807_en.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":11679.36,"currency":"USD","package":null,"range_source":"https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/305985_eng.pdf","driver":"pf_lidar_ros2_driver (official)","driver_url":"https://github.com/PepperlFuchs/pf_lidar_ros2_driver","driver_notes":"PepperlFuchs org; OMDxxx-R2000 with hardware/firmware ≥ 1.50 (not OBDxxx-R2000); ROS 2 Humble, Jazzy, Kilted; ROS 1 repo pf_lidar_ros_driver archived 2026-07-03","interface":"Fast Ethernet","sync":null,"near":null,"far":"black, 10% (lowest stated reflectivity with a range); 30 m white 90%; 200 m reflector","listing":"https://www.digikey.com/en/products/result?keywords=OMD30M-R2000-B23-V1V1D-1L","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Pepperl+Fuchs technical data sheet: 2-D LiDAR Sensor OMD30M-R2000-B23-V1V1D-1L (R2000 UHD)","url":"https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/305985_eng.pdf","revision":"2026-11-24 (release date and date of issue)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Pepperl+Fuchs product page (products-gp25581/86559)","url":"https://www.pepperl-fuchs.com/en/products-gp25581/86559","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"pf_lidar_ros2_driver GitHub repository (PepperlFuchs org; fetch served cached copy dated 2026-11-12)","url":"https://github.com/PepperlFuchs/pf_lidar_ros2_driver","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"Digi-Key US: OMD30M-R2000-B23-V1V1D-1L","url":"https://www.digikey.com/en/products/result?keywords=OMD30M-R2000-B23-V1V1D-1L","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"pepperl-fuchs_r2000_uhd","genre":"lidar","sub":"2D LiDAR","maker":"Pepperl+Fuchs","model":"R2000 UHD","china":false,"specs":["360° view","0.1–10 m"],"gbp":9031.37,"url":"https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/305985_eng.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":419.0,"currency":"USD","package":null,"range_source":"https://oss-global-cdn.unitree.com/static/Unitree%204D%20LiDAR%20L2%20User%20Manual.pdf","driver":"unilidar_sdk2 (official) with unitree_lidar_ros2","driver_url":"https://github.com/unitreerobotics/unilidar_sdk2","driver_notes":"ROS 2 verified on Foxy, Ubuntu 20.04; unitree_lidar_ros verified on ROS Noetic; Ethernet UDP (default) and serial","interface":"ENET UDP; TTL UART","sync":null,"near":"'near blind zone'","far":"10% reflectivity; typical, condition-dependent","listing":"https://shop.unitree.com/products/unitree-4d-lidar-l2","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"Unitree 4D LiDAR-L2 User Manual","url":"https://oss-global-cdn.unitree.com/static/Unitree%204D%20LiDAR%20L2%20User%20Manual.pdf","revision":"v1.1, 2024.10","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Unitree All New L2 product page","url":"https://www.unitree.com/L2","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"unitreerobotics unilidar_sdk2 (GitHub)","url":"https://github.com/unitreerobotics/unilidar_sdk2","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Unitree official shop: Unitree 4D LiDAR L2","url":"https://shop.unitree.com/products/unitree-4d-lidar-l2","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"unitree_4d_lidar_l2","genre":"lidar","sub":"3D LiDAR","maker":"Unitree","model":"4D LiDAR L2","china":true,"specs":["360° horizontal","0.05–15 m"],"gbp":324.0,"url":"https://oss-global-cdn.unitree.com/static/Unitree%204D%20LiDAR%20L2%20User%20Manual.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":999.0,"currency":"USD","package":null,"range_source":"https://robosense-robotics.github.io/product-manual/en/Airy/","driver":"rslidar_sdk (official)","driver_url":"https://github.com/RoboSense-LiDAR/rslidar_sdk","driver_notes":"RS-LiDAR-AIRY listed; ROS 1 Kinetic, Melodic, Noetic; ROS 2 Eloquent, Galactic, Humble; ROS 2 also needs rslidar_msg","interface":"100 Mbps Ethernet (100BASE-TX), UDP","sync":"GPS, PTP, gPTP","near":null,"far":"10% NIST diffuse reflectance target; product page '60-meter radius range' (no reflectivity stated)","listing":"https://store.robosense.ai/products/airy","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Airy - RoboSense wiki (online product manual, 96-channel; hosted at robosense-robotics.github.io)","url":"https://robosense-robotics.github.io/product-manual/en/Airy/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"RoboSense Airy product page","url":"https://www.robosense.ai/en/rslidar/Airy","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"RoboSense official store: Airy","url":"https://store.robosense.ai/products/airy","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"RoboSense-LiDAR rslidar_sdk (GitHub)","url":"https://github.com/RoboSense-LiDAR/rslidar_sdk","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"robosense_airy","genre":"lidar","sub":"3D LiDAR","maker":"RoboSense","model":"Airy","china":true,"specs":["360° horizontal, 0° to +90° vertical","0.1–30 m"],"gbp":772.5,"url":"https://robosense-robotics.github.io/product-manual/en/Airy/","safety":null},{"check":"The E1R uses 1000BASE-T1. For RJ45, check the interface box and harness. RoboSense specifies the 3.5 m kit for debugging and validation only. Request a deployment interface separately.","check_url":"https://store.robosense.ai/products/e1r-3-5m-accessory-kit","reviewed":"2026-12-14","amount":999.0,"currency":"USD","package":null,"range_source":"https://robosense-robotics.github.io/product-manual/en/E1R/","driver":"rslidar_sdk (+ rslidar_msg for ROS 2), per E1R manual","driver_url":"https://robosense-robotics.github.io/product-manual/en/E1R/","driver_notes":"official SDK; rslidar_sdk README lists RS-LiDAR-E1, not E1R by name","interface":"1000BASE-T1 Gigabit Ethernet, UDP","sync":"gPTP (IEEE 802.1AS); PTP E2E L2 (IEEE 1588)","near":null,"far":"10% NIST diffuse reflectivity, 100 klux direct sunlight; store states '75m' maximum (no reflectivity stated)","listing":"https://store.robosense.ai/products/e1r","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"E1R - RoboSense wiki (online product manual; hosted at robosense-robotics.github.io)","url":"https://robosense-robotics.github.io/product-manual/en/E1R/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"RoboSense official store: E1R","url":"https://store.robosense.ai/products/e1r","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"RoboSense-LiDAR rslidar_sdk (GitHub)","url":"https://github.com/RoboSense-LiDAR/rslidar_sdk","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"robosense_e1r","genre":"lidar","sub":"3D LiDAR","maker":"RoboSense","model":"E1R","china":true,"specs":["120° horizontal, -45° to +45° vertical","0.1–30 m"],"gbp":772.5,"url":"https://robosense-robotics.github.io/product-manual/en/E1R/","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":1260.0,"currency":"USD","package":null,"range_source":"https://www.hesaitech.com/wp-content/uploads/2026/07/JT128_User_Manual_J01-en-260710.pdf","driver":"HesaiLidar_ROS_2.0 (official)","driver_url":"https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0","driver_notes":"JT128 listed; ROS 1 Kinetic, Melodic, Noetic; ROS 2 Dashing, Foxy, Humble, Jazzy, Lyrical","interface":"100Base-TX Ethernet","sync":"GNSS (PPS + NMEA GPRMC/GNRMC); PTP: IEEE 1588v2 (UDP/IP or L2), 802.1AS, 802.1AS Automotive","near":"instrumented range 0 to 60 m (§1.5 p.16); Appendix A p.72: only 63 channels work below 0.35 m and 68 from 0.35 to 0.5 m; all 128 from 0.5 m","far":"10% reflectivity, all channels; product page '60 m max' (no reflectivity stated)","listing":"https://aifitlab.com/products/hesai-jt128-lidar","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"JT128 128-Channel Mechanical Lidar User Manual","url":"https://www.hesaitech.com/wp-content/uploads/2026/07/JT128_User_Manual_J01-en-260710.pdf","revision":"J01-en-260710","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Hesai JT128 product page","url":"https://www.hesaitech.com/product/JT128/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"HesaiTechnology HesaiLidar_ROS_2.0 (GitHub)","url":"https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"AIFITLAB listing: Hesai JT128 LiDAR (reseller, no authorized-distributor claim)","url":"https://aifitlab.com/products/hesai-jt128-lidar","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"hesai_jt128","genre":"lidar","sub":"3D LiDAR","maker":"Hesai","model":"JT128","china":true,"specs":["360° horizontal, -4.43° to +88.99° vertical","0–40 m"],"gbp":974.33,"url":"https://www.hesaitech.com/wp-content/uploads/2026/07/JT128_User_Manual_J01-en-260710.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":5806.11,"currency":"EUR","package":null,"range_source":"https://cdn.sick.com/media/pdf/2/12/512/dataSheet_MULS1AA-112211_1131164_en.pdf","driver":"sick_scan_xd (official)","driver_url":"https://github.com/SICKAG/sick_scan_xd","driver_notes":"SICKAG repo; topic tag multiscan100; ROS 2 topic documented; ROS 2 distros not stated in README","interface":"Ethernet 100 Mbit/s, TCP/IP, UDP/IP","sync":"NTP","near":"'working range 0.05 m ... 60 m'","far":"10% remission, 100 klx; 12 m at 10 klx; working range up to 60 m","listing":"https://www.digikey.it/en/products/detail/sick-inc/1131164/26107217","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"Product data sheet MULS1AA-112211 multiScan100, 3D LiDAR sensors","url":"https://cdn.sick.com/media/pdf/2/12/512/dataSheet_MULS1AA-112211_1131164_en.pdf","revision":"generated 2024-04-18","accessed":"2026-12-12"},{"kind":"manufacturer","title":"multiScan136 Operating Instructions","url":"https://www.sick.com/media/docs/1/11/211/operating_instructions_multiscan136_3d_lidar_sensor_en_im0104211.pdf","revision":"8027119/1VNB/2026-04-30","accessed":"2026-12-12"},{"kind":"manufacturer","title":"SICKAG sick_scan_xd (GitHub)","url":"https://github.com/SICKAG/sick_scan_xd","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"Digi-Key Italy: SICK 1131164","url":"https://www.digikey.it/en/products/detail/sick-inc/1131164/26107217","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"sick_multiscan136","genre":"lidar","sub":"3D LiDAR","maker":"SICK","model":"multiScan136","china":false,"specs":["360° horizontal, -22.5° to +42.5° vertical","0.05–10 m"],"gbp":4840.84,"url":"https://cdn.sick.com/media/pdf/2/12/512/dataSheet_MULS1AA-112211_1131164_en.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":"https://www.livoxtech.com/mid-360/specs","driver":"livox_ros_driver2 (official)","driver_url":"https://github.com/Livox-SDK/livox_ros_driver2","driver_notes":"Mid360 listed as supported; ROS 1 Melodic, Noetic; ROS 2 Foxy, Humble, Jazzy","interface":"100BASE-TX Ethernet","sync":"IEEE 1588-2008 (PTPv2); GPS","near":"'close proximity blind zone'","far":"10% reflectivity, 100 klx","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"Livox Mid-360 Specs (web page)","url":"https://www.livoxtech.com/mid-360/specs","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Livox-SDK livox_ros_driver2 (GitHub)","url":"https://github.com/Livox-SDK/livox_ros_driver2","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Livox news release: Mid-360 launch","url":"https://www.livoxtech.com/news/mid360_launch","revision":"2023-01-10","accessed":"2026-12-12"},{"kind":"distributor","title":"STEMfinity listing: Livox Mid-360 LiDAR (reseller, no Livox authorization claim)","url":"https://stemfinity.com/products/livox-mid360-lidar","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"livox_mid-360","genre":"lidar","sub":"3D LiDAR","maker":"Livox","model":"Mid-360","china":true,"specs":["360° horizontal, -7° to +52° vertical","0.1–40 m"],"gbp":null,"url":"https://www.livoxtech.com/mid-360/specs","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":"https://data.ouster.io/downloads/datasheets/datasheet-rev8-v4p0-os0.pdf","driver":"ouster-ros (official)","driver_url":"https://github.com/ouster-lidar/ouster-ros","driver_notes":"ROS 2 Rolling, Humble, Jazzy, Kilted, Lyrical (ros2 branch); Foxy/Galactic (ros2-foxy branch); ROS 1 Melodic, Noetic; Rev8 not named in README","interface":"UDP over Gigabit Ethernet (1000BASE-T)","sync":"IEEE 1588 PTP; gPTP; NMEA $GPRMC (UART); external PPS; internal clock","near":"configurable; 0.5 m default, 0.3 m optional","far":"10% reflectivity, 100 klx sunlight, >90% detection probability, 1024×10 Hz; web pages state 'Max range: 100m' and 'Maximum range: 250 m'","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"OS0 Rev8 datasheet (preliminary)","url":"https://data.ouster.io/downloads/datasheets/datasheet-rev8-v4p0-os0.pdf","revision":"hardware REV8.0, file v4p0, dated '08/03/2026' (day/month order ambiguous), preliminary","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Ouster OS0 hardware product page","url":"https://ouster.com/products/hardware/os0","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Ouster OS0 sensor page (scanning-lidar)","url":"https://ouster.com/products/scanning-lidar/os0-sensor/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ouster-lidar ouster-ros (GitHub)","url":"https://github.com/ouster-lidar/ouster-ros","revision":null,"accessed":"2026-12-12"}],"id":"ouster_os0","genre":"lidar","sub":"3D LiDAR","maker":"Ouster","model":"OS0","china":false,"specs":["360° horizontal, -45° to +45° vertical","0–35 m"],"gbp":null,"url":"https://data.ouster.io/downloads/datasheets/datasheet-rev8-v4p0-os0.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":"https://files.leuze.com/Volumes/Volume0/opasdata/d100001/medias/docus/290/$v33/DS_RSL445-L_eng_53800147.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"Ethernet TCP/IP (M12 4-pin D-coded)","sync":null,"near":"not stated as a blind zone; datasheet ranges start at 0 m (protective 0 … 6.25, warning 0 … 20, detection 0 … 50 m); minimum adjustable protective field range 50 mm","far":"warning field at the lowest stated reflectivity: diffuse reflection min. 10%, object 150 mm x 150 mm; detection range 50 m at > 90%","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"Leuze technical data sheet: Safety laser scanner RSL445-L (part no. 53800147)","url":"https://files.leuze.com/Volumes/Volume0/opasdata/d100001/medias/docus/290/$v33/DS_RSL445-L_eng_53800147.pdf","revision":"eng 2026-05-19 (no separate revision number)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Leuze RSL 400 safety laser scanner series page","url":"https://www.leuze.com/en-au/products/safety/safety-laser-scanners/rsl-400","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Leuze RSL445-L product page (53800147)","url":"https://www.leuze.com/en-au/rsl445-l/53800147","revision":null,"accessed":"2026-12-12"}],"id":"leuze_rsl445-l","genre":"lidar","sub":"Safety laser scanner","maker":"Leuze","model":"RSL445-L","china":false,"specs":["270° view","20 m far limit"],"gbp":null,"url":"https://files.leuze.com/Volumes/Volume0/opasdata/d100001/medias/docus/290/$v33/DS_RSL445-L_eng_53800147.pdf","safety":"Type 3 (IEC/EN 61496); PL d (EN ISO 13849-1), Category 3 (EN ISO 13849); SIL 2 (IEC 61508); SILCL 2 (IEC/EN 62061)"},{"check":null,"check_url":null,"reviewed":null,"amount":58994.0,"currency":"SEK","package":null,"range_source":"https://www.pilz.com/download/open/PSEN_sc_M_3_05_5_08-17_Op_Ma__1005387-EN-06.pdf","driver":"psen_scan_v2 (official, PilzDE; 'ros2' branch); ROS index release only for foxy (0.20.0), no version for humble, jazzy, kilted, lyrical, rolling","driver_url":"https://index.ros.org/r/psen_scan_v2/","driver_notes":"README lists 6D000019 as 'PSEN sc ME 5.5'; firmware ≥3.1.0; GitHub not read","interface":"Ethernet 100 Mbit/s (1 port, M12x1 4-pin D-code)","sync":null,"near":"not stated","far":"warning field at 70 mm and 150 mm resolution; reflectivity not stated; 19/22/23 m at 30/40/50 mm; measurement range not stated","listing":"https://www.pilz.com/en-SE/eshop/Sensor-technology/Safety-Laser-Scanner/PSENscan-Safety-Laser-Scanner/PSENscan/PSEN-sc-M-5-5-08-17/p/6D000019","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Pilz Operating Manual PSEN sc M 3.0/5.5 08-17","url":"https://www.pilz.com/download/open/PSEN_sc_M_3_05_5_08-17_Op_Ma__1005387-EN-06.pdf","revision":"1005387-EN-06 (last page 2023-12; back cover 2022-12; eshop lists 16.01.2024)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Pilz eshop product page 6D000019 (en-INT)","url":"https://www.pilz.com/en-INT/eshop/product/6D000019","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Pilz PSENscan UDP Communication Shortform","url":"https://www.pilz.com/download/open/PSENsc_UDP_Communication_Short_1005879-EN-01.pdf","revision":"1005879-EN-01, 02.02.2022","accessed":"2026-12-12"},{"kind":"manufacturer","title":"psen_scan_v2 ROS driver by PilzDE (listing hosted by index.ros.org)","url":"https://index.ros.org/r/psen_scan_v2/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Pilz eshop Sweden: PSEN sc M 5.5 08-17 (6D000019)","url":"https://www.pilz.com/en-SE/eshop/Sensor-technology/Safety-Laser-Scanner/PSENscan-Safety-Laser-Scanner/PSENscan/PSEN-sc-M-5-5-08-17/p/6D000019","revision":null,"accessed":"2026-12-12"}],"id":"pilz_psen_sc_m_5-5_08-17","genre":"lidar","sub":"Safety laser scanner","maker":"Pilz","model":"PSEN sc M 5.5 08-17","china":false,"specs":["275° view","40 m far limit"],"gbp":null,"url":"https://www.pilz.com/download/open/PSEN_sc_M_3_05_5_08-17_Op_Ma__1005387-EN-06.pdf","safety":"ESPE type 3 (EN 61496-3); PL d, Category 3 (EN ISO 13849-1:2015); SIL CL 2 (EN IEC 62061); SIL 2 (EN/IEC 61508)"},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":"https://www.sick.com/media/docs/4/84/184/operating_instructions_microscan3_pro_i_o_microscan3_pro_i_o_efi_pro_safety_laser_scanner_en_im0098184.pdf","driver":"sick_safetyscanners2 (official, SICKAG); v1.1.0 released for humble, jazzy, kilted, lyrical, rolling","driver_url":"https://index.ros.org/r/sick_safetyscanners2/","driver_notes":"per ROS index; supports microScan3; GitHub not read","interface":"EFI-pro / EtherNet/IP CIP Safety, 2 x M12 4-pin D-coded Ethernet ports (<=100 Mbit/s)","sync":"SNTP client and server","near":"not stated","far":"measurement range at 10% remission, 4.0 m type (OI 8025424/1WGY/2026-07-23, section 14.9, Table 54); 40 m at 100%; 9.0 m type 22 / 64 m; columns assigned from table structure in extracted text","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"SICK data sheet \"Safety laser scanners – MICS3-CCAZ40AA1\" (part no. 1110034)","url":"https://www.sick.com/media/pdf/8/48/048/dataSheet_MICS3-CCAZ40AA1_1110034_en.pdf","revision":"footer timestamp 2026-12-08 14:07:17 (no revision number printed)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"SICK Operating instructions microScan3 Pro I/O / microScan3 Pro I/O – EFI-pro","url":"https://www.sick.com/media/docs/4/84/184/operating_instructions_microscan3_pro_i_o_microscan3_pro_i_o_efi_pro_safety_laser_scanner_en_im0098184.pdf","revision":"8025424/1WGY/2026-07-23","accessed":"2026-12-12"},{"kind":"manufacturer","title":"sick_safetyscanners2 ROS 2 driver by SICKAG (listing hosted by index.ros.org)","url":"https://index.ros.org/r/sick_safetyscanners2/","revision":"v1.1.0","accessed":"2026-12-12"},{"kind":"distributor","title":"Motion World product page: SICK 1110034 MICS3-CCAZ40AA1 safety scanner (reseller)","url":"https://www.motionworld.com/products/227348/sick-1110034-mics3-ccaz40aa1-safety-scanner","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"sick_microscan3_pro_io_efi-pro","genre":"lidar","sub":"Safety laser scanner","maker":"SICK","model":"microScan3 Pro I/O – EFI-pro","china":false,"specs":["275° view","12 m far limit"],"gbp":null,"url":"https://www.sick.com/media/pdf/8/48/048/dataSheet_MICS3-CCAZ40AA1_1110034_en.pdf","safety":"Type 3 (IEC 61496); PL d, Category 3 (EN ISO 13849); SIL 2 (IEC 61508)"},{"check":null,"check_url":null,"reviewed":null,"amount":8293.98,"currency":"NZD","package":null,"range_source":"https://www.sick.com/media/pdf/0/80/980/dataSheet_NANS3-CAAZ30AN1_1100334_en.pdf","driver":"sick_safetyscanners2 (official, SICKAG); v1.1.0 released for humble, jazzy, kilted, lyrical, rolling","driver_url":"https://index.ros.org/r/sick_safetyscanners2/","driver_notes":"per ROS index; supports nanoScan3 with Ethernet connection, publishes laser_scan msgs; GitHub not read","interface":"Ethernet","sync":"SNTP","near":"not stated","far":"warning field range; reflectivity not stated in extracted text (OI Figs 56/57 not extracted); measurement range 40 m; protective field 3 m at 1.8% remission","listing":"https://nz.rs-online.com/web/p/light-detection-and-ranging/2856791","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"SICK data sheet \"Safety laser scanners – NANS3-CAAZ30AN1\" (part no. 1100334)","url":"https://www.sick.com/media/pdf/0/80/980/dataSheet_NANS3-CAAZ30AN1_1100334_en.pdf","revision":"footer timestamp 2026-11-03 06:13:56 (no revision number printed)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"SICK Operating instructions nanoScan3 Pro I/O","url":"https://cdn.sick.com/media/docs/8/38/138/operating_instructions_8029100_en_im0109138.pdf","revision":"8029102/2024-01-09","accessed":"2026-12-12"},{"kind":"manufacturer","title":"sick_safetyscanners2 ROS 2 driver by SICKAG (listing hosted by index.ros.org)","url":"https://index.ros.org/r/sick_safetyscanners2/","revision":"v1.1.0","accessed":"2026-12-12"},{"kind":"distributor","title":"RS Components New Zealand product page, RS stock no. 285-6791 (SICK NANS3-CAAZ30AN1 / 1100334)","url":"https://nz.rs-online.com/web/p/light-detection-and-ranging/2856791","revision":null,"accessed":"2026-12-12"}],"id":"sick_nanoscan3_pro_io","genre":"lidar","sub":"Safety laser scanner","maker":"SICK","model":"nanoScan3 Pro I/O","china":false,"specs":["275° view","10 m far limit"],"gbp":null,"url":"https://www.sick.com/media/pdf/0/80/980/dataSheet_NANS3-CAAZ30AN1_1100334_en.pdf","safety":"Type 3 (IEC 61496); PL d, Category 3 (EN ISO 13849); SIL 2 (IEC 61508)"},{"check":"Check depth resolution and disparity settings before choosing the mounting distance. The 335 and 335L have different baselines.","check_url":"https://www.orbbec.com/wp-content/uploads/2024/04/Gemini-330-series-Datasheet-V1.4_20250124.pdf","reviewed":"2026-12-14","amount":359.0,"currency":"USD","package":null,"range_source":"https://www.orbbec.com/products/stereo-vision-camera/gemini-335l/","driver":"OrbbecSDK_ROS2 (official)","driver_url":"https://github.com/orbbec/OrbbecSDK_ROS2","driver_notes":"README lists Foxy, Humble, Jazzy, Lyrical, Rolling; 'Recommended for new designs' on v2-main; launch gemini_330_series.launch.py; recommended FW 1.8.10","interface":"USB 3.0 Type-C","sync":"hardware sync (8-pin multi-device sync port)","near":"min-Z at 1280x800 (also 1280x720), disparity range 128 (DS V1.6); 1 m at disparity range 64; product/store pages state 0.17 m with no resolution (DS V1.6: 0.17 m at 424x240)","far":"stated maximum '20m+' (product page spec table); FAQ: 'up to 65 m' theoretical; ideal range 0.25–6 m","listing":"https://store.orbbec.com/products/gemini-335l","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"Orbbec Gemini 330 Series Datasheet V1.6 (hosted by Kamami)","url":"https://download.kamami.pl/p1203693-Gemini-330-series-Datasheet-V1.6.pdf","revision":"V1.6, 2025-04-10","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Orbbec Gemini 335L product page (orbbec.com)","url":"https://www.orbbec.com/products/stereo-vision-camera/gemini-335l/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Orbbec official store: Gemini 335L","url":"https://store.orbbec.com/products/gemini-335l","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"orbbec/OrbbecSDK_ROS2 GitHub README","url":"https://github.com/orbbec/OrbbecSDK_ROS2","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"orbbec_gemini_335l","genre":"camera","sub":"Stereo depth camera","maker":"Orbbec","model":"Gemini 335L","china":true,"specs":["90° × 65° view","0.5–20 m"],"gbp":277.61,"url":"https://download.kamami.pl/p1203693-Gemini-330-series-Datasheet-V1.6.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":429.0,"currency":"USD","package":null,"range_source":"https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf","driver":"depthai-ros (official)","driver_url":"https://github.com/luxonis/depthai-ros","driver_notes":"'Official ROS Driver for DepthAI Sensors' (Luxonis, MIT); supported distros not stated on the GitHub page (README points to docs.luxonis.com/software-v3/depthai/ros/)","interface":"USB-C (USB2/USB3)","sync":null,"near":"unverified: 800P ~0.80 m (docs) vs ~0.70 m (Spec Sheet); 400P/800P extended disparity ~0.40 vs ~0.35 m; both give ~0.20 m at 400P extended disparity","far":"stated 'MaxZ' ~15 m 'with a variance of 10%' (Spec Sheet); ideal range conflict: ~0.8–12 m (docs) vs 0.7–8 m (Spec Sheet)","listing":"https://shop.luxonis.com/products/oak-d-pro","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Luxonis docs: OAK-D Pro hardware page","url":"https://docs.luxonis.com/hardware/products/OAK-D%20Pro.md","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Luxonis OAK-D PRO Spec Sheet","url":"https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Luxonis OAK-D Pro (USB boot with 256Mbit NOR flash) (hosted by Digi-Key)","url":"https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6222/OAK%20D%20Pro.pdf","revision":"December 2021","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Luxonis official shop: OAK-D Pro","url":"https://shop.luxonis.com/products/oak-d-pro","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"luxonis/depthai-ros GitHub README","url":"https://github.com/luxonis/depthai-ros","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"luxonis_oak-d_pro","genre":"camera","sub":"Stereo depth camera","maker":"Luxonis","model":"OAK-D Pro","china":false,"specs":["80° × 55° view","15 m far limit"],"gbp":331.74,"url":"https://docs.luxonis.com/hardware/products/OAK-D%20Pro.md","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":434.0,"currency":"GBP","package":null,"range_source":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","driver":"realsense-ros (official)","driver_url":"https://github.com/realsenseai/realsense-ros","driver_notes":"realsenseai/realsense-ros (moved from IntelRealSense org); Kilted, Jazzy, Iron, Humble (Ubuntu 24.04/22.04); Foxy EOL; Rolling; ros-<distro>-realsense2-* packages","interface":"USB 3.1 Gen 1 Type-C","sync":"hardware sync (9-pin external sensor sync connector)","near":"min-Z at 1280x720 (Table 4-12); product page '~28 cm' at max resolution","far":"datasheet §1 'Range 0.2 m to over 3 m (varies with lighting conditions)': 3 m is a lower bound on the maximum; the product page gives an ideal range of 0.3-3 m","listing":"https://uk.rs-online.com/web/p/depth-cameras/2026352?gb=s","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"RealSense Product Family D400 Series Datasheet (Doc No. 337029-017)","url":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","revision":"Revision 023, Mar 2026","accessed":"2026-12-12"},{"kind":"manufacturer","title":"RealSense Depth Camera D435i product page (realsenseai.com)","url":"https://realsenseai.com/products/depth-camera-d435i/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"realsenseai/realsense-ros GitHub README","url":"https://github.com/realsenseai/realsense-ros","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"RS Components UK listing, RS stock no. 202-6352 (MPN 82635D435IDK5P)","url":"https://uk.rs-online.com/web/p/depth-cameras/2026352?gb=s","revision":null,"accessed":"2026-12-12"}],"id":"realsense_d435i","genre":"camera","sub":"Stereo depth camera","maker":"RealSense","model":"D435i","china":false,"specs":["87° × 58° view","0.28–3 m"],"gbp":434.0,"url":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":1542.33,"currency":"NZD","package":null,"range_source":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","driver":"realsense-ros (official)","driver_url":"https://github.com/realsenseai/realsense-ros","driver_notes":"realsenseai/realsense-ros (moved from IntelRealSense org); Kilted, Jazzy, Iron, Humble (Ubuntu 24.04/22.04); Foxy EOL; Rolling; ros-<distro>-realsense2-* packages","interface":"USB 3.1 Gen 1 Type-C","sync":"hardware sync (9-pin external sync connector)","near":"min-Z at 1280x720 (Table 4-12); product page '~52 cm'","far":"datasheet §1 'Range 0.4 m to over 6 m (varies with lighting conditions)': 6 m is a lower bound on the maximum; the product page gives an ideal range of 0.6-6 m","listing":"https://nz.rs-online.com/web/p/depth-cameras/2026353","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"RealSense Product Family D400 Series Datasheet (Doc No. 337029-017)","url":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","revision":"Revision 023, Mar 2026","accessed":"2026-12-12"},{"kind":"manufacturer","title":"RealSense Depth Camera D455 product page (realsenseai.com)","url":"https://realsenseai.com/products/real-sense-depth-camera-d455f/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"realsenseai/realsense-ros GitHub README","url":"https://github.com/realsenseai/realsense-ros","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"RS Components New Zealand listing, RS stock no. 202-6353 (MPN 82635DSD455)","url":"https://nz.rs-online.com/web/p/depth-cameras/2026353","revision":null,"accessed":"2026-12-12"}],"id":"realsense_d455","genre":"camera","sub":"Stereo depth camera","maker":"RealSense","model":"D455","china":false,"specs":["87° × 58° view","0.52–6 m"],"gbp":null,"url":"https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":"https://www.stereolabs.com/en-uy/store/products/zed-x-stereo-camera","driver":"zed-ros2-wrapper (official)","driver_url":"https://github.com/stereolabs/zed-ros2-wrapper","driver_notes":"Humble, Jazzy, Lyrical (LTS); Foxy backward-compat only; Rolling; camera model 'zedx'; requires ZED SDK v5.2","interface":"GMSL2 (FAKRA Z coax)","sync":"hardware sync and trigger through GMSL2; multi-camera frame-level sync within 100 µs","near":"lower bound of stated depth range, 2.2 mm lens; 4 mm lens: 1.0 m","far":"stated 'Depth range max' 0.3–20 m, 2.2 mm lens; ideal range 0.3–12 m; 4 mm lens: max 1.0–35 m, ideal 1.0–20 m (store labels it '4.6 mm')","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"Stereolabs ZED X product page","url":"https://www.stereolabs.com/products/zed-x","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Stereolabs store (en-uy): ZED X stereo camera","url":"https://www.stereolabs.com/en-uy/store/products/zed-x-stereo-camera","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Stereolabs official store: ZED X stereo camera","url":"https://store.stereolabs.com/products/zed-x-stereo-camera","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Stereolabs Camera and SDK Overview ZED X (hosted by Mouser)","url":"https://www.mouser.com/datasheet/2/1520/StereoLabs_ZED_X_Datasheet-3401328.pdf","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"stereolabs/zed-ros2-wrapper GitHub README","url":"https://github.com/stereolabs/zed-ros2-wrapper","revision":null,"accessed":"2026-12-12"}],"id":"stereolabs_zed_x","genre":"camera","sub":"Stereo depth camera","maker":"Stereolabs","model":"ZED X","china":false,"specs":["110° × 80° view","0.3–20 m"],"gbp":null,"url":"https://www.stereolabs.com/products/zed-x","safety":null},{"check":"Match the depth mode to your coverage calculation. This layout uses narrow field of view without binning.","check_url":"https://store.orbbec.com/products/femto-bolt","reviewed":"2026-12-14","amount":418,"currency":"USD","package":null,"range_source":"https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf","driver":"OrbbecSDK_ROS2 (official)","driver_url":"https://orbbec.github.io/OrbbecSDK_ROS2/en/source/1_overview/introduction.html","driver_notes":"v2-main branch (OrbbecSDK v2); ROS 2 Foxy, Humble, Jazzy; launch file femto_bolt.launch.py; recommended firmware 1.1.2","interface":"USB Type-C 3.2 Gen 1","sync":"8-pin sync connector (TIME_SYNC_IN/OUT, VSYNC_IN/OUT, RESET_IN, GPIO_OUT)","near":"NFOV unbinned 640x576 (NFOV binned also 0.5 m; WFOV 0.25 m); 15–95 % reflectivity at 850 nm; 2.2 μW/cm²/nm; no multi-path interference","far":"stated operating-range upper end, NFOV unbinned; NFOV binned 5.46, WFOV unbinned 2.21, WFOV binned 2.88 m; 15–95 % reflectivity at 850 nm; 2.2 μW/cm²/nm; no multi-path interference; depth may be provided outside this range depending on reflectivity","listing":"https://store.orbbec.com/products/femto-bolt","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"Orbbec Femto Bolt Datasheet v1.0 (ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf)","url":"https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf","revision":"v1.0 (file 0816-v01, ©2023)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Orbbec Femto Bolt product page","url":"https://www.orbbec.com/products/femto-bolt/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"Orbbec official store, Femto Bolt","url":"https://store.orbbec.com/products/femto-bolt","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"OrbbecSDK_ROS2 documentation, introduction","url":"https://orbbec.github.io/OrbbecSDK_ROS2/en/source/1_overview/introduction.html","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"orbbec_femto_bolt","genre":"camera","sub":"Time-of-flight camera","maker":"Orbbec","model":"Femto Bolt","china":true,"specs":["75° × 65° view","0.5–3.86 m"],"gbp":323.23,"url":"https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":1579.0,"currency":"EUR","package":null,"range_source":"https://docs.baslerweb.com/blaze-101","driver":"pylon-ros-camera (official)","driver_url":"https://github.com/basler/pylon-ros-camera","driver_notes":"basler/pylon-ros-camera supports blaze; jazzy branch (2026-12-10) requires pylon Supplementary Package for blaze 1.7.3 or newer (humble branch: 1.3 or newer); Docker images for Humble, Jazzy, Kilted","interface":"Gigabit Ethernet 1000 Mbit/s (GigE Vision), M12 X-coded 8-pin","sync":"PTP (IEEE 1588); hardware trigger","near":"Short and Long mode; no reflectivity condition stated","far":"stated maximum range, Long mode; Short mode 1.5 m; no reflectivity condition stated","listing":"https://www.baslerweb.com/en/shop/blaze-101/","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"Basler product documentation blaze-101 (docs.baslerweb.com), document no. AW001406","url":"https://docs.baslerweb.com/blaze-101","revision":"Version 139, 19 November 2026","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Basler web shop, blaze-101","url":"https://www.baslerweb.com/en/shop/blaze-101/","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"basler/pylon-ros-camera GitHub repository (pylon ROS 2 driver)","url":"https://github.com/basler/pylon-ros-camera","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"basler_blaze-101","genre":"camera","sub":"Time-of-flight camera","maker":"Basler","model":"blaze-101","china":false,"specs":["67° × 51° view","0.3–10 m"],"gbp":1316.49,"url":"https://docs.baslerweb.com/blaze-101","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":2612.35,"currency":"EUR","package":null,"range_source":"https://www.sick.com/media/pdf/3/83/983/dataSheet_V3S105-1AAAAAA_1112649_en.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"Gigabit Ethernet 100/1000 Mbit/s (TCP/IP, UDP/IP), M12 8-pin X-coded","sync":null,"near":"not stated as min range; detection-volume table begins at 0.2 m","far":"stated maximum (≤ 16 m), depending on target infrared remission (no % given); from 9 m to 16 m reliability drops and some pixels may be wrong","listing":"https://www.digikey.de/en/products/detail/sick-inc/1112649/21751996","date":"2026-12-12","vat":"ex","sources":[{"kind":"manufacturer","title":"SICK data sheet V3S105-1AAAAAA, 3D machine vision (Visionary-T Mini)","url":"https://www.sick.com/media/pdf/3/83/983/dataSheet_V3S105-1AAAAAA_1112649_en.pdf","revision":"generated 2026-09-08 (no revision number)","accessed":"2026-12-12"},{"kind":"distributor","title":"Digi-Key Germany product page, SICK 1112649","url":"https://www.digikey.de/en/products/detail/sick-inc/1112649/21751996","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"SICKAG/sick_visionary_ros GitHub repository","url":"https://github.com/SICKAG/sick_visionary_ros","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"sick_visionary-t_mini_cx","genre":"camera","sub":"Time-of-flight camera","maker":"SICK","model":"Visionary-T Mini CX","china":false,"specs":["70° × 60° view","16 m far limit"],"gbp":2178.05,"url":"https://www.sick.com/media/pdf/3/83/983/dataSheet_V3S105-1AAAAAA_1112649_en.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":null,"currency":null,"package":null,"range_source":null,"driver":"ifm3d-ros2 (official)","driver_url":"https://github.com/ifm/ifm3d-ros2","driver_notes":"O3R platform only; ROS 2 Humble and Jazzy; v1.4.1 (ifm3d >1.6.12, O3R firmware 1.21.16); Apache-2.0","interface":"FPD-Link to OVP8xx VPU (Dual-HFM connector)","sync":null,"near":"not stated; accuracy table starts at the 0...1 m band","far":"not stated; accuracy table bands run to 3...4 m","listing":null,"date":null,"vat":null,"sources":[{"kind":"manufacturer","title":"ifm O3R225 datasheet \"O3R225 3D-Kamera O3RIOOKG/2D3D/ZN/O/W/105\", German (hosted by sparepartsnow.de)","url":"https://assets.sparepartsnow.de/product-assets/media/134/O3R225-00_DE-DE.pdf","revision":"O3R225-00, 21.10.2021","accessed":"2026-12-12"},{"kind":"manufacturer","title":"ifm OVP800/OVP810 bulletin (Bulletin_OVP800_ENGB_082022_low.pdf)","url":"https://media.ifm.com/CIP/mediadelivery/asset/42031c8a9b151f4ebdd18c576c4ffd2a/Bulletin_OVP800_ENGB_082022_low.pdf","revision":"04.2025","accessed":"2026-12-12"},{"kind":"manufacturer","title":"ifm/ifm3d-ros2 GitHub repository","url":"https://github.com/ifm/ifm3d-ros2","revision":"v1.4.1 (latest listed)","accessed":"2026-12-12"}],"id":"ifm_o3r225","genre":"camera","sub":"Time-of-flight camera","maker":"ifm","model":"O3R225","china":false,"specs":["105° × 78° view"],"gbp":null,"url":"https://assets.sparepartsnow.de/product-assets/media/134/O3R225-00_DE-DE.pdf","safety":null},{"check":"The unit price covers a bare IC. For bench testing, check the SATEL-VL53L8 breakout and price it separately.","check_url":"https://www.st.com/en/evaluation-tools/satel-vl53l8.html","reviewed":"2026-12-14","amount":8.77,"currency":"USD","package":"Bare component (optical LGA16 package), not a module.","range_source":"https://www.st.com/resource/en/datasheet/vl53l8cx.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"I2C up to 1 MHz or SPI up to 3 MHz","sync":null,"near":"'2 to 400 cm per zone'","far":"gray 17% (lowest stated reflectivity); 8x8, 15 Hz, 5 klx, inner zone, min (typ 1.15 m); corner zone typ 0.95 / min 0.70 m; dark inner min 1.5 m (DS14161 Rev 12, Table 19)","listing":"https://estore.st.com/en/vl53l8cxv0gc-1-cpn.html","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"STMicroelectronics VL53L8CX datasheet: Low-power high-performance 8x8 multizone Time-of-Flight (ToF) sensor","url":"https://www.st.com/resource/en/datasheet/vl53l8cx.pdf","revision":"DS14161 Rev 12, July 2025 (revision history 22-Jul-2025)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"STMicroelectronics VL53L8CX product page","url":"https://www.st.com/en/imaging-and-photonics-solutions/vl53l8cx.html","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ST eStore (official web store): VL53L8CXV0GC/1","url":"https://estore.st.com/en/vl53l8cxv0gc-1-cpn.html","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"stmicroelectronics_vl53l8cx","genre":"proximity","sub":"Multizone ToF","maker":"STMicroelectronics","model":"VL53L8CX","china":false,"specs":["45° × 45° view","0.02–0.9 m"],"gbp":6.78,"url":"https://www.st.com/resource/en/datasheet/vl53l8cx.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":9.07,"currency":"USD","package":"Bare component (optical LGA16 package), not a module.","range_source":"https://www.st.com/resource/en/datasheet/vl53l7cx.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"I2C, Fast-mode Plus up to 1 MHz","sync":null,"near":"'2 to 350 cm per zone' (Table 1); accuracy specified from 20 mm","far":"gray 17% (lowest stated reflectivity); 8x8, 15 Hz, 5 klx, inner zone, min (typ 0.35 m); corner zone min 0.20 m; dark: typ 0.80 / min 0.70 m (DS13865 Rev 8, Tables 19-20)","listing":"https://estore.st.com/en/vl53l7cxv0gc-1-cpn.html","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"STMicroelectronics VL53L7CX datasheet: Time-of-Flight 8x8 multizone ranging sensor with 90° FoV (stored copy)","url":"https://www.st.com/resource/en/datasheet/vl53l7cx.pdf","revision":"DS13865 Rev 8, September 2024 (revision history 16-Sep-2024)","accessed":"2026-12-10"},{"kind":"manufacturer","title":"STMicroelectronics VL53L7CX product page","url":"https://www.st.com/en/imaging-and-photonics-solutions/vl53l7cx.html","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ST eStore (official web store): VL53L7CXV0GC/1","url":"https://estore.st.com/en/vl53l7cxv0gc-1-cpn.html","revision":"stored copy dated 2026-10-19","accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"stmicroelectronics_vl53l7cx","genre":"proximity","sub":"Multizone ToF","maker":"STMicroelectronics","model":"VL53L7CX","china":false,"specs":["60° × 60° view","0.02–0.25 m"],"gbp":7.01,"url":"https://www.st.com/resource/en/datasheet/vl53l7cx.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":4.4,"currency":"USD","package":"Bare component (optical LGA12 package), not a module.","range_source":"https://www.st.com/resource/en/datasheet/vl53l4cd.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"I2C, up to 1 MHz (Fast-mode Plus)","sync":null,"near":"1 mm with linear response; detection stated from 0 mm","far":"gray 17% (lowest stated reflectivity), outdoor overcast, 90% detection rate; indoor 0.45 m; 33 ms timing budget, full FoV, 23 °C, 2.8 V, no cover glass","listing":"https://estore.st.com/en/vl53l4cdv0dh-1-cpn.html","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"STMicroelectronics VL53L4CD datasheet: Time-of-Flight high accuracy low power proximity sensor (stored copy)","url":"https://www.st.com/resource/en/datasheet/vl53l4cd.pdf","revision":"DS13812 Rev 8, July 2024 (revision history 12-Jul-2024)","accessed":"2026-12-10"},{"kind":"manufacturer","title":"STMicroelectronics VL53L4CD product page","url":"https://www.st.com/en/imaging-and-photonics-solutions/vl53l4cd.html","revision":null,"accessed":"2026-12-12"},{"kind":"manufacturer","title":"ST eStore (official web store): VL53L4CDV0DH/1","url":"https://estore.st.com/en/vl53l4cdv0dh-1-cpn.html","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"stmicroelectronics_vl53l4cd","genre":"proximity","sub":"Single-point ToF","maker":"STMicroelectronics","model":"VL53L4CD","china":false,"specs":["0.001–0.4 m"],"gbp":3.4,"url":"https://www.st.com/resource/en/datasheet/vl53l4cd.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":43.9,"currency":"USD","package":null,"range_source":"https://en.benewake.com/uploadfiles/2025/04/20250430175136263.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"UART (default 115200 baud, 8N1) or I2C (max 400 kbps, default address 0x10)","sync":null,"near":"blind zone 10 cm (manual and product page)","far":"10% reflectivity; 12 m at 90%; the A01 datasheet states the same 12 m / 7 m with 70 klux ambient","listing":"https://www.mouser.com/c/?m=Benewake","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"Benewake TFmini-S User Manual","url":"https://en.benewake.com/uploadfiles/2025/04/20250430175136263.pdf","revision":"REV 01/04/2024","accessed":"2026-12-12"},{"kind":"manufacturer","title":"Benewake TFmini-S LiDAR Module Datasheet (hosted by SparkFun; stored copy)","url":"https://cdn.sparkfun.com/assets/1/3/a/3/c/TFmini-S_LiDAR_Module_Datasheet.pdf","revision":"SJ-PM-TFmini-S-01 rev A01, undated","accessed":"2026-12-10"},{"kind":"manufacturer","title":"Benewake TFmini-S product page","url":"https://en.benewake.com/TFminiS/index.html","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"Mouser: Benewake products (234-TFMINISUART, TFmini S Uart)","url":"https://www.mouser.com/c/?m=Benewake","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"benewake_tfmini-s","genre":"proximity","sub":"Single-point ToF","maker":"Benewake","model":"TFmini-S","china":true,"specs":["2° view","0.1–7 m"],"gbp":33.95,"url":"https://en.benewake.com/uploadfiles/2025/04/20250430175136263.pdf","safety":null},{"check":null,"check_url":null,"reviewed":null,"amount":39.95,"currency":"USD","package":null,"range_source":"https://static6.arrow.com/aropdfconversion/87648bb78f4e52b350b6e8d8965e6d5d73e31ae/i2cxl-maxsonar-ez_datasheet.pdf","driver":null,"driver_url":null,"driver_notes":null,"interface":"I2C, up to 400 kHz with clock stretching (up to 50 kHz without)","sync":null,"near":"minimum reported distance; closer objects typically report 20 cm","far":"765 cm (25.1 ft); target and conditions not stated in retrieved text","listing":"https://www.digikey.com/product-detail/en/maxbotix-inc/MB1242-000/1863-1010-ND/7896782","date":"2026-12-12","vat":null,"sources":[{"kind":"manufacturer","title":"MaxBotix I2CXL-MaxSonar-EZ Series High Performance Sonar Rangefinder datasheet (hosted by Arrow)","url":"https://static6.arrow.com/aropdfconversion/87648bb78f4e52b350b6e8d8965e6d5d73e31ae/i2cxl-maxsonar-ez_datasheet.pdf","revision":"PD11848h (©2005–2012)","accessed":"2026-12-12"},{"kind":"manufacturer","title":"MaxBotix MB1242 product page","url":"https://maxbotix.com/products/mb1242","revision":null,"accessed":"2026-12-12"},{"kind":"distributor","title":"DigiKey: MaxBotix MB1242-000 (1863-1010-ND)","url":"https://www.digikey.com/product-detail/en/maxbotix-inc/MB1242-000/1863-1010-ND/7896782","revision":null,"accessed":"2026-12-12"},{"kind":"exchange_rate","title":"Bank of England daily spot rate, 10 Dec 2026","url":"https://www.bankofengland.co.uk/boeapps/database/Rates.asp?into=GBP","revision":"2026-12-10","accessed":"2026-12-12"}],"id":"maxbotix_mb1242","genre":"proximity","sub":"Ultrasonic","maker":"MaxBotix","model":"MB1242 I2CXL-MaxSonar-EZ4","china":false,"specs":["0.2–7.65 m"],"gbp":30.89,"url":"https://static6.arrow.com/aropdfconversion/87648bb78f4e52b350b6e8d8965e6d5d73e31ae/i2cxl-maxsonar-ez_datasheet.pdf","safety":null}],"resources":[{"maker":"NVIDIA","model":"Jetson Orin Nano Super Developer Kit","sub":"Edge compute","summary":"Prototype onboard inference. NVIDIA quotes 67 sparse TOPS. Benchmark your own model at the intended precision and power mode before selecting a production module.","url":"https://developer.nvidia.com/blog/?p=93942","cta":"Developer notes","reviewed":"2026-12-14"},{"maker":"ROBOTIS","model":"DYNAMIXEL XM430-W350","sub":"Actuators","summary":"Choose the TTL or RS-485 version to match your controller. The 3.8 N·m rating at 11.1 V is stall torque. Check sustained loads and temperature for your joint.","url":"https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/","cta":"Motor manual","reviewed":"2026-12-14"},{"maker":"Unitree","model":"G1 EDU","sub":"Robot platforms","summary":"Humanoid research platform. Unitree directs SDK and API development enquiries to its EDU sales team. Confirm the hand configuration and control access in writing.","url":"https://shop.unitree.com/products/unitree-g1","cta":"EDU enquiry","reviewed":"2026-12-14"},{"maker":"Hugging Face","model":"SO-101","sub":"Robot platforms","summary":"Build a desktop manipulation setup from the LeRobot assembly guide. Check motor variants, gearing and supply voltage for the leader and follower before ordering.","url":"https://huggingface.co/docs/lerobot/main/en/assemble_so101","cta":"Assembly guide","reviewed":"2026-12-14"},{"maker":"NVIDIA","model":"Jetson AGX Thor Developer Kit","sub":"Edge compute","summary":"Evaluate larger onboard models with 128 GB of shared memory. Check cooling and power delivery across the 40–130 W operating range.","url":"https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-thor/","cta":"Kit specifications","reviewed":"2026-12-14"},{"maker":"GelSight","model":"DIGIT","sub":"Tactile sensing","summary":"Capture fingertip contact for manipulation research. Check the gripper mount, cable routing and replacement gel availability.","url":"https://www.gelsight.com/product/digit-tactile-sensor/","cta":"Product listing","reviewed":"2026-12-14"},{"maker":"Franka Robotics","model":"Franka Research 3","sub":"Robot platforms","summary":"Develop control experiments with the Franka Control Interface (FCI). Confirm robot software and libfranka versions before setting up the workstation.","url":"https://frankarobotics.github.io/docs/","quote":"https://franka.de/request-a-quote","cta":"FCI docs","reviewed":"2026-12-14"},{"maker":"Unitree","model":"G1-A Standard","sub":"Robot platforms","summary":"Fixed-base dual-arm humanoid for bench work. Request mounting dimensions, hand options and camera access for the exact revision.","url":"https://www.unitree.com/G1-D/","cta":"Platform specifications","reviewed":"2026-12-14"},{"maker":"Unitree","model":"G1-D Flagship","sub":"Robot platforms","summary":"Mobile dual-arm humanoid with a lift column. Confirm chassis control, LiDAR data access and development permissions before ordering.","url":"https://www.unitree.com/G1-D/","cta":"Platform specifications","reviewed":"2026-12-14"},{"maker":"Unitree","model":"Dex3-1","sub":"Robot hands","summary":"Three-finger hand for G1 manipulation research. Confirm wrist compatibility, tactile sensing options and left or right configuration.","url":"https://www.unitree.com/mobile/Dex3-1/","cta":"Hand specifications","reviewed":"2026-12-14"}],"kits":[{"id":"D","maps":{"planar":["11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111"],"obstacle_0.05m":["00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000001","00000000000000000000000000000000000000011","00000000000000000000000000000000000000111","00000000000000000000000000000000000001111","00000000000000000000000000000000000011111","00000000000000000000000000000000000111111","00000000000000000000000000000000001111111","00000000000000000000000000000000111111111","00000000000000000000000000000001111111111","00000000000000000000000000000011111111111","00000000000000000000000000000111111111111","00000000000000000000000000001111111111111","0000000000000000BBBBBBBBB0001111111111111","0000000000000000BBBBBBBBB0000111111111111","0000000000000000BBBBBBBBB0000111111111111","0000000000000000BBBBBBBBB0000111111111111","0000000000000000BBBBBBBBB0000111111111111","0000000000000000BBBBBBBBB0000111111111111","0000000000000000BBBBBBBBB0001111111111111","00000000000000000000000000001111111111111","00000000000000000000000000000111111111111","00000000000000000000000000000011111111111","00000000000000000000000000000001111111111","00000000000000000000000000000000111111111","00000000000000000000000000000000001111111","00000000000000000000000000000000000111111","00000000000000000000000000000000000011111","00000000000000000000000000000000000001111","00000000000000000000000000000000000000111","00000000000000000000000000000000000000011","00000000000000000000000000000000000000001","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000"],"obstacle_0.3m":["11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111"]},"name":"Corner scanners and a front camera","total":916.61,"mounts":[{"profile":"slamtec_rplidar_s2","x_m":0.45,"y_m":0.3,"z_m":0.2,"yaw_deg":45,"topic":"/scan/front"},{"profile":"slamtec_rplidar_s2","x_m":-0.45,"y_m":-0.3,"z_m":0.2,"yaw_deg":225,"topic":"/scan/rear"},{"profile":"orbbec_gemini_335l","x_m":0.45,"y_m":0,"z_m":0.3,"yaw_deg":0,"pitch_deg":20,"topic":"/camera/front/depth","pitch_sweep_deg":[0,10,20,30,40]}],"lines":[{"name":"Slamtec RPLIDAR S2","qty":2,"profile":"slamtec_rplidar_s2"},{"name":"Orbbec Gemini 335L","qty":1,"profile":"orbbec_gemini_335l"}],"all_round":1.0,"low":0.156},{"id":"E","maps":{"planar":["00000000000000000000000000000000000001111","00000000000000000000000000000000000011111","00000000000000000000000000000000000111111","00000000000000000000000000000000000111111","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000100000000000111111111","00000000000000000111111100000001111111111","00000000000000000011111000000001111111111","00000000000000000011111000000011111111111","00000000000000000011111000000011111111111","00000000000000000001110000000111111111111","00000000000000000001110000001111111111111","00000000000000000000100000001111111111111","00000001110000000000100000011111111111111","0000000111110000BBBBBBBBB0011111111111111","0000000111111110BBBBBBBBB0111111111111111","0000000111111110BBBBBBBBB0111111111111111","0000000111110000BBBBBBBBB0111111111111111","0000000111111110BBBBBBBBB0111111111111111","0000000111111110BBBBBBBBB0111111111111111","0000000111110000BBBBBBBBB0011111111111111","00000001110000000000100000011111111111111","00000000000000000000100000001111111111111","00000000000000000001110000001111111111111","00000000000000000001110000000111111111111","00000000000000000011111000000011111111111","00000000000000000011111000000011111111111","00000000000000000011111000000001111111111","00000000000000000111111100000001111111111","00000000000000000000100000000000111111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000000111111","00000000000000000000000000000000000111111","00000000000000000000000000000000000011111","00000000000000000000000000000000000001111"],"obstacle_0.05m":["00000000000000000000000000000000000000000","00000000000000000000000000000000000010000","00000000000000000000000000000000000111100","00000000000000000000000000000000000111110","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000000000000000111111111","00000000000000000000000000000001111111111","00000000000000000000000000000001111111111","00000000000000000000000000000011111111111","00000000000000000000000000000011111111111","00000000000000000000000000000111111111111","00000000000000000000000000001111111111111","00000000000000000000100000001111111111111","00000000000000000000000000011111111111111","0000000000000000BBBBBBBBB0011111111111111","0000000000000000BBBBBBBBB0011111111111111","0000000000000000BBBBBBBBB0001111111111111","0000000000000000BBBBBBBBB0001111111111111","0000000000000000BBBBBBBBB0001111111111111","0000000000000000BBBBBBBBB0011111111111111","0000000000000000BBBBBBBBB0011111111111111","00000000000000000000000000011111111111111","00000000000000000000100000001111111111111","00000000000000000000000000001111111111111","00000000000000000000000000000111111111111","00000000000000000000000000000011111111111","00000000000000000000000000000011111111111","00000000000000000000000000000001111111111","00000000000000000000000000000001111111111","00000000000000000000000000000000111111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000000111110","00000000000000000000000000000000000111100","00000000000000000000000000000000000010000","00000000000000000000000000000000000000000"],"obstacle_0.3m":["00000000000000000000000000000000000000000","00000000000000000000000000000000000011000","00000000000000000000000000000000000111100","00000000000000000000000000000000000111110","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000000000000000111111111","00000000000000000000000000000001111111111","00000000000000000000000000000001111111111","00000000000000000000000000000011111111111","00000000000000000000000000000011111111111","00000000000000000000000000000111111111111","00000000000000000000000000001111111111111","00000000000000000000100000001111111111111","00000000000000000000100000011111111111111","0000000000000000BBBBBBBBB0011111111111111","0000000000000010BBBBBBBBB0111111111111111","0000000000000010BBBBBBBBB0111111111111111","0000000000000000BBBBBBBBB0111111111111111","0000000000000010BBBBBBBBB0111111111111111","0000000000000010BBBBBBBBB0111111111111111","0000000000000000BBBBBBBBB0011111111111111","00000000000000000000100000011111111111111","00000000000000000000100000001111111111111","00000000000000000000000000001111111111111","00000000000000000000000000000111111111111","00000000000000000000000000000011111111111","00000000000000000000000000000011111111111","00000000000000000000000000000001111111111","00000000000000000000000000000001111111111","00000000000000000000000000000000111111111","00000000000000000000000000000000011111111","00000000000000000000000000000000011111111","00000000000000000000000000000000001111111","00000000000000000000000000000000001111111","00000000000000000000000000000000000111110","00000000000000000000000000000000000111100","00000000000000000000000000000000000011000","00000000000000000000000000000000000000000"]},"name":"Front 3D LiDAR and a ToF ring","total":799.62,"mounts":[{"profile":"robosense_e1r","x_m":0.45,"y_m":0,"z_m":0.35,"yaw_deg":0,"topic":"/lidar/front","pitch_sweep_deg":[0,10,20,30]},{"profile":"stmicroelectronics_vl53l8cx","x_m":0,"y_m":0.3,"z_m":0.1,"yaw_deg":90,"topic":"/tof/left"},{"profile":"stmicroelectronics_vl53l8cx","x_m":0,"y_m":-0.3,"z_m":0.1,"yaw_deg":-90,"topic":"/tof/right"},{"profile":"stmicroelectronics_vl53l8cx","x_m":-0.45,"y_m":0.15,"z_m":0.1,"yaw_deg":180,"topic":"/tof/rear_left"},{"profile":"stmicroelectronics_vl53l8cx","x_m":-0.45,"y_m":-0.15,"z_m":0.1,"yaw_deg":180,"topic":"/tof/rear_right"}],"lines":[{"name":"RoboSense E1R","qty":1,"profile":"robosense_e1r"},{"name":"STMicroelectronics VL53L8CX","qty":4,"profile":"stmicroelectronics_vl53l8cx"}],"all_round":0.325,"low":0.237},{"id":"F","maps":{"planar":["11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111"],"obstacle_0.05m":["00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000001","00000000000000000000000000000000000000011","00000000000000000000000000000000000000111","00000000000000000000000000000000000001111","11000000000000000000000000000000000011111","11100000000000000000000000000000000111111","11111000000000000000000000000000001111111","11111100000000000000000000000000111111111","11111110000000000000000000000001111111111","11111111100000000000000000000011111111111","11111111110000000000000000000111111111111","11111111111000000000000000001111111111111","1111111111111000BBBBBBBBB0001111111111111","1111111111110000BBBBBBBBB0000111111111111","1111111111110000BBBBBBBBB0000111111111111","1111111111110000BBBBBBBBB0000111111111111","1111111111110000BBBBBBBBB0000111111111111","1111111111110000BBBBBBBBB0000111111111111","1111111111111000BBBBBBBBB0001111111111111","11111111111000000000000000001111111111111","11111111110000000000000000000111111111111","11111111100000000000000000000011111111111","11111110000000000000000000000001111111111","11111100000000000000000000000000111111111","11111000000000000000000000000000001111111","11100000000000000000000000000000000111111","11000000000000000000000000000000000011111","00000000000000000000000000000000000001111","00000000000000000000000000000000000000111","00000000000000000000000000000000000000011","00000000000000000000000000000000000000001","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000"],"obstacle_0.3m":["00000000000000011111111111111111111000000","00000000000001111111111111111111111110000","00000000000011111111111111111111111111000","00000000000111111111111111111111111111100","00000000001111111111111111111111111111110","00000000111111111111111111111111111111111","00000011111111111111111111111111111111111","00001111111111111111111111111111111111111","00011111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","1111111111111111BBBBBBBBB1111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111111111","11111111111111111111111111111111111110111","11111111111111111111111111111111111000011","11111111111111111111111111111111100000001","01111111111111111111111111111110000000000","00111111111111111111111111111100000000000","00011111111111111111111111111000000000000","00001111111111111111111111110000000000000","00000011111111111111111111000000000000000"]},"name":"Low-cost scanners and two cameras","total":784.88,"mounts":[{"profile":"ldrobot_stl-19p","x_m":0.45,"y_m":0.3,"z_m":0.2,"yaw_deg":45,"topic":"/scan/front"},{"profile":"ldrobot_stl-19p","x_m":-0.45,"y_m":-0.3,"z_m":0.2,"yaw_deg":225,"topic":"/scan/rear"},{"profile":"orbbec_gemini_335l","x_m":0.45,"y_m":0,"z_m":0.3,"yaw_deg":0,"pitch_deg":20,"topic":"/camera/front/depth"},{"profile":"orbbec_femto_bolt","x_m":-0.45,"y_m":0,"z_m":0.3,"yaw_deg":180,"pitch_deg":20,"topic":"/camera/rear/depth","pitch_sweep_deg":[0,10,20,30,40]}],"lines":[{"name":"LDROBOT STL-19P","qty":2,"profile":"ldrobot_stl-19p"},{"name":"Orbbec Gemini 335L","qty":1,"profile":"orbbec_gemini_335l"},{"name":"Orbbec Femto Bolt","qty":1,"profile":"orbbec_femto_bolt"}],"all_round":1.0,"low":0.274}],"facts":{"products":31,"china":11,"cn_2d_from":92.02,"other_2d_from":927.93}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent);
+const esc = v => String(v ?? 'Unknown').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link = (url,name) => /^https?:\/\//.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)} ↗</a>` : '';
+const money = n => n == null ? 'Price unavailable' : '£'+n.toFixed(2);
+const groups = Object.fromEntries(D.genres.map(g=>[g.id,g.name]));
+const items = [...D.products,...D.resources].map((r,i)=>({...r,i,group:groups[r.genre] || r.sub}));
+const saved = new Set();
+const pageSize=3;
+let group='All', onlySaved=false, limit=pageSize;
+const original = r => r.amount == null ? '' : r.currency+' '+r.amount.toFixed(2);
+const price = r => r.gbp == null ? original(r) || 'No price on file' : money(r.gbp);
+const tax = r => r.amount == null ? '' : r.vat==='ex' ? 'ex VAT' : 'VAT unknown';
+const featured=['G1 EDU','E1R','Gemini 335L','RPLIDAR S2','Jetson AGX Thor Developer Kit','DYNAMIXEL XM430-W350','Mid-360','DIGIT','VL53L8CX'];
+const rank = r => featured.includes(r.model) ? featured.indexOf(r.model) : featured.length;
+function card(r){
+  const cost=r.genre ? (r.listing ? link(r.listing,price(r)) : esc(price(r))) : link(r.url,'Source');
+  return `<article>
+    <div><button class="product" data-view="${r.i}">${esc(r.maker)} ${esc(r.model)}</button>
+    <p>${esc(r.sub)}${r.package?' · Bare component':''}</p></div>
+    <p>${r.driver?link(r.driver_url,'ROS 2 driver') : esc(r.interface || (r.genre?'Interface unknown':r.cta))}</p>
+    <div class="cost">${cost}</div>
+    <button aria-label="Shortlist ${esc(r.model)}" aria-pressed="${saved.has(r.i)}" data-save="${r.i}">${saved.has(r.i)?'Saved':'+ Save'}</button>
+  </article>`;
+}
+$('filter-toggle').onclick=()=>{
+  $('options').hidden=!$('options').hidden;
+  $('filter-toggle').setAttribute('aria-expanded',!$('options').hidden);
+};
+for(const name of ['All',...new Set(items.map(r=>r.group))]){
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>{group=name;limit=pageSize;render()};
+  $('tabs').append(b);
+}
+function render(){
+  const q=$('search').value.toLowerCase().trim().split(/\s+/);
+  const rows=items.filter(r=>(!onlySaved || saved.has(r.i)) && (group==='All'||group===r.group)
+    && (!$('priced').checked || r.listing)
+    && (!$('drivers').checked || r.driver)
+    && q.every(t=>[r.maker,r.model,r.group,r.sub,r.interface,r.driver,r.sync,r.summary].join(' ').toLowerCase().includes(t)));
+  rows.sort([(a,b)=>rank(a)-rank(b),(a,b)=>(a.gbp??Infinity)-(b.gbp??Infinity),(a,b)=>a.maker.localeCompare(b.maker)][$('sort').selectedIndex]);
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===group);
+  $('ask-saved').hidden=!saved.size;
+  updateScope();
+  $('selection-note').textContent=saved.size ? 'Your brief will include '+saved.size+' shortlisted '+(saved.size===1?'item.':'items.') : '';
+  const active=Number(group!=='All')+Number($('priced').checked)+Number($('drivers').checked)+Number($('sort').selectedIndex!==0);
+  $('filter-toggle').textContent=active?'Filters ('+active+')':'Filters';
+  $('saved').hidden=!saved.size&&!onlySaved;
+  $('saved').textContent=onlySaved?'All hardware':'Saved ('+saved.size+')';
+  $('saved').setAttribute('aria-pressed',onlySaved);
+  $('count').textContent=rows.length+' results · Indicative prices';
+  $('results').innerHTML=rows.slice(0,limit).map(card).join('') || '<p>No matching parts. <button id="source-other">Find a supplier</button> <button id="reset">Show all entries</button></p>';
+  $('more').hidden=limit>=rows.length;
+  $('more').textContent='Show more ↓';
+  $('compare').hidden=!saved.size;
+  $('compare').textContent=saved.size>1?'Compare':'Review';
+}
+// Spreadsheet cells are quoted and neutralised if they start with a formula prefix.
+function csvCell(value){
+  const cell=String(value ?? '');
+  const safe=/^\s*[=+@-]/.test(cell) ? "'"+cell : cell;
+  return '"'+safe.replaceAll('"','""')+'"';
+}
+function csv(rows){
+  const fields=['maker','model','sub','quantity','package','specs','near','far','interface','sync','driver','driver_url','driver_notes',
+    'amount','currency','vat','gbp','date','listing','url','range_source','summary','reviewed','quote','check','check_url'];
+  const header=['Manufacturer or project','Model','Category','Quantity','Packaging','Profile values','Near conditions',
+    'Far conditions','Transport','Synchronisation','ROS 2 driver','Driver source','Driver conditions','Unit price','Currency','VAT','Estimated unit GBP',
+    'Listing accessed','Listing URL','Documentation','Range source','Research notes','Editorial review','Quote URL','Before ordering','Check source'];
+  return [header,...rows.map(r=>fields.map(k=>k==='specs' ? r.specs?.join(' / ') : r[k]))]
+    .map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+function projectBrief(){
+  const lines=['FieldTheory sourcing brief','', $('need').value,'', 'Task or component', $('task').value.trim()];
+  for(const [id,label] of [
+    ['quantity','Quantity and forecast'],['destination','Deliver to'],['target-date','Needed by'],
+    ['constraints','Target budget'],['decision','Priority'],['setup','Existing hardware and software']
+  ]){
+    const value=$(id).value.trim();
+    if(value)lines.push('',label,value);
+  }
+  if(saved.size){
+    lines.push('', 'Shortlisted options');
+    for(const i of saved){
+      const r=items[i];
+      lines.push(r.maker+' '+r.model, r.url);
+      if(r.listing)lines.push('Seller · '+r.listing,original(r)+' per unit · '+tax(r)+' · '+r.date);
+      if(r.interface)lines.push('Interface · '+r.interface);
+      if(r.driver)lines.push('ROS 2 · '+r.driver,r.driver_url,r.driver_notes);
+      if(r.check)lines.push('Before ordering · '+r.check);
+      lines.push('');
+    }
+  }
+  return lines.join('\n')+'\n';
+}
+function updateScope(){
+  const missing=[['quantity','quantity'],['destination','delivery location'],['target-date','timing']]
+    .filter(([id])=>!$(id).value.trim()).map(([,label])=>label);
+  $('scope-note').hidden=!missing.length || ['Driver and SDK support','Sensor calibration and testing'].includes($('need').value);
+  $('scope-note').textContent='For comparable quotes, include '+missing.join(', ')+'.';
+}
+$('need').onchange=updateScope;
+for(const field of ['quantity','destination','target-date'])$(field).oninput=updateScope;
+$('see-sample').onclick=()=>{$('sample').open=true};
+function openBrief(need){
+  if(need)$('need').value=need;
+  updateScope();
+  $('brief').showModal();
+}
+$('start').onclick=()=>openBrief();
+$('find-supplier').onclick=()=>openBrief('Find a supplier');
+$('close-brief').onclick=()=>$('brief').close();
+$('software-link').onclick=()=>{
+  $('brief-inputs').open=true;
+  openBrief('Driver and SDK support');
+};
+$('project-form').onsubmit=e=>{
+  e.preventDefault();
+  if(!$('task').value.trim()){$('task').focus();return}
+  saveFile('fieldtheory-sourcing-brief.txt',projectBrief(),'text/plain');
+};
+function download(rows){
+  saveFile('fieldtheory-selection.csv','\ufeff'+csv(rows),'text/csv');
+}
+function saveFile(name,content,type){
+  const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function inspect(rows,title){
+  $('export').onclick=()=>download(rows);
+  $('title').textContent=title || (rows.length===1?rows[0].model:'Shortlist comparison');
+  const fields=[
+    ['Model',r=>(r.quantity?r.quantity+' × ':'')+esc(r.maker+' '+r.model)],['Category',r=>esc(r.sub)],
+    ['Evidence',r=>link(r.url,r.genre?'Manufacturer document':r.cta)+(r.quote?'<br>'+link(r.quote,'Quote'):'')],
+    ['Overview',r=>esc(r.summary || r.specs.join(' · '))],
+    ['Before ordering',r=>r.check?esc(r.check)+'<br>'+link(r.check_url,'Source')+' '+esc(r.reviewed):'Confirm variant, accessories and availability.'],
+    ['Packaging',r=>esc(r.package)],['Near limit',r=>esc(r.near)],
+    ['Far limit',r=>esc(r.far)+'<br>'+link(r.range_source,'Range source')],
+    ['Transport',r=>esc(r.interface)],['Sync',r=>esc(r.sync)],['ROS 2 driver',r=>r.driver?(link(r.driver_url,r.driver)||esc(r.driver))+'<br>'+esc(r.driver_notes):'No driver on file'],
+    ['Unit price',r=>r.amount==null?'No price on file':esc(original(r))+' · '+tax(r)
+      +(r.currency!=='GBP' && r.gbp!=null?'<br>≈ '+money(r.gbp):'')+'<br>'+link(r.listing,'Seller listing')+' '+esc(r.date)],
+    ['Registry sources',r=>r.sources.map(s=>link(s.url,s.title)+' '+esc(s.accessed)).join('<br>')]
+  ];
+  if(rows.every(r=>!r.genre))fields.length=4;
+  $('body').innerHTML='<div class="overflow"><table>'+fields.map(([label,fn],i)=>'<tr><th scope="row">'+label+'</th>'+rows.map(r=>'<td>'+(i>=4&&!r.genre?'—':fn(r))+'</td>').join('')+'</tr>').join('')+'</table></div><p>Ranges depend on operating mode and target. Prices are snapshots. A dash marks fields outside the profile scope.</p>';
+  $('details').showModal();
+  $('details').scrollTop=0;
+  $('close').focus({preventScroll:true});
+}
+$('close').onclick=()=>$('details').close();
+$('compare').onclick=()=>inspect([...saved].map(i=>items[i]));
+function reset(){
+  group='All';limit=pageSize;$('sort').selectedIndex=0;$('search').value='';$('priced').checked=false;$('drivers').checked=false;render();
+}
+$('saved').onclick=()=>{onlySaved=!onlySaved;reset()};
+$('results').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.id==='source-other'){
+    if(!$('task').value.trim())$('task').value=$('search').value.trim();
+    return openBrief('Find a supplier');
+  }
+  if(b.id==='reset'){onlySaved=false;reset();return}
+  if(b.dataset.view!=null)return inspect([items[+b.dataset.view]]);
+  const i=+b.dataset.save;
+  if(saved.has(i))saved.delete(i);else saved.add(i);
+  render();
+  document.querySelector('[data-save="'+i+'"]')?.focus({preventScroll:true});
+};
+$('more').onclick=()=>{limit+=6;render()};
+for(const id of ['search','sort','priced','drivers'])$(id).oninput=()=>{limit=pageSize;render()};
+render();
+// Enquiries use only the listed parts. No project text or recordings are transmitted.
+function enquiry(rows,questions=[],destination='__________'){
+  const lines=['Request for quotation / 询价单','',
+    'Please quote each item separately. / 请逐项报价。',
+    'Destination / 收货地  '+destination+'     Required by / 期望到货日期  __________',''];
+  for(const r of rows){
+    lines.push((r.description ?? (r.maker+' '+r.model))+'   × '+(r.quantity??'___'));
+    if(r.url)lines.push(r.url);
+    if(r.package)lines.push('Bare component / 裸芯片');
+  }
+  lines.push('','Please confirm / 请确认',...questions,
+    'Exact part number, revision and included accessories / 完整料号、硬件版本及随附配件',
+    'Driver and SDK versions, supported operating systems / 驱动、SDK 版本及支持的操作系统',
+    'Sample price and availability of the same revision for repeat orders / 样品价格及后续订单能否供应相同版本',
+    'Unit price, currency, minimum order and quote validity / 单价、币种、起订量及报价有效期',
+    'Stock, lead time, shipping and tax terms / 库存、交期、运费及税费条款',
+    'Warranty, spare parts and support outside China / 保修、备件及海外技术支持');
+  return lines.join('\n')+'\n';
+}
+function quote(rows,questions,destination){
+  saveFile('fieldtheory-rfq.txt',enquiry(rows,questions,destination),'text/plain');
+}
+$('ask-saved').onclick=()=>quote([...saved].map(i=>items[i]));
+$('build-brief').onclick=()=>{
+  addRequest('Find suppliers for a 12 V LeKiwi mobile manipulator for pick-and-place data collection. Please quote the base separately from the SO-101 arm pair, Raspberry Pi 5 and two USB cameras.');
+};
+$('build-rfq').onclick=()=>quote([
+  {description:'LeKiwi 12 V mobile base kit / LeKiwi 12 V 移动底盘套件',quantity:1},
+  {description:'SO-101 leader and follower arm set / SO-101 主从机械臂套装',quantity:1},
+  {description:'Raspberry Pi 5 (4 GB) / 树莓派 5（4 GB）',quantity:1},
+  {description:'USB camera / USB 摄像头',quantity:2}
+],[
+  'List the wheels, drive servos, printed parts and power components included in the base. / 请列明底盘包含的全向轮、驱动舵机、打印件及供电配件。',
+  'Confirm servo revisions, voltages and controller compatibility for each arm. / 请确认主从臂各自的舵机版本、工作电压和控制板兼容性。',
+  'Please quote camera mounts, cables and storage separately if excluded. / 如未包含摄像头支架、线缆及存储卡，请单独报价。'
+]);
+function addRequest(request){
+  const task=$('task');
+  if(!task.value.includes(request))task.value=[task.value.trim(),request].filter(Boolean).join('\n\n');
+  openBrief('Find a supplier');
+}
+// Only the example text goes into a supplier enquiry. The buyer's draft stays private.
+function showPart(part){
+  $('part-name').textContent=part.name;
+  $('part-request').textContent='“'+part.request+'”';
+  $('part-checks').textContent=part.checks;
+  $('part-leads').innerHTML=part.leads.map(([maker,model,url])=>
+    '<div>'+link(url,maker)+'<span>'+esc(model)+'</span></div>').join('');
+  $('part-enquiry').onclick=()=>quote([{description:part.name+' / '+part.zh,quantity:1}],
+    [part.question+' / '+part.question_zh]);
+  const task=$('task');
+  const included=task.value.includes(part.request);
+  $('part-add').textContent=included?'View sourcing brief →':'Add to sourcing brief →';
+  $('part-add').onclick=()=>{
+    $('part-dialog').close();
+    addRequest(part.request);
+  };
+  $('part-dialog').showModal();
+}
+for(const [key,part] of Object.entries(D.components)){
+  $('part-'+key).onclick=()=>showPart(part);
+}
+$('close-part').onclick=()=>$('part-dialog').close();
+
+// The supplier's validation accessory is never used as a deployment cost.
+const sample=D.sourcing;
+const sensor=D.products.find(r=>r.id===sample.profile);
+const usd=value=>'US$'+value.toLocaleString('en-US',{maximumFractionDigits:2});
+$('candidates').innerHTML=sample.candidates.map(c=>
+  `<article><small>${esc(c.channel)}</small><h3>${link(c.url,c.name)}</h3>
+    <b>${esc(c.listing)}</b><p>${esc(c.question)}</p></article>`).join('');
+$('lead-status').textContent='Public listings checked '+sample.checked+'. Three sellers, one manufacturer. No supplier has been contacted. Prices, stock, delivery and seller authorisation remain unconfirmed.';
+const makers=sample.manufacturers.map(c=>({...c,part:D.products.find(p=>p.id===c.profile)}));
+$('manufacturers').innerHTML=makers.map((c,index)=>
+  `<article><h3>${link(c.url,c.part.maker)}</h3><b>${esc(c.part.model)}</b>
+    <p>${esc(c.note)}</p><p>${link(c.part.driver_url,'Driver documentation')}</p>
+    <button data-maker="${index}" aria-label="Download ${esc(c.part.maker)} enquiry in English and Chinese">Enquiry · English / 中文 ↓</button></article>`
+).join('');
+$('manufacturer-status').textContent='Public documentation checked '+sample.checked+'. These are potential suppliers. No outreach, quotes or sample tests have taken place.';
+$('manufacturers').onclick=e=>{
+  const c=makers[e.target.dataset.maker];
+  if(!c)return;
+  const questions=[
+    'For warehouse mapping, confirm 360° horizontal coverage, Ethernet and ROS 2 support. / 用于仓库建图，请确认水平视场角为 360°，并支持以太网和 ROS 2。',
+    'Quote one sample and a possible later order of ten separately, including cables and shipping. / 请分别报价 1 台样品及可能追加的 10 台设备，含线缆及运费。',
+    c.question+' / '+c.zh
+  ];
+  quote([{...c.part,quantity:1}],questions,'Munich, Germany / 德国慕尼黑');
+};
+function comparisonCsv(header,rows){
+  const terms=['Sample price','Minimum order','Unit price','Currency','Accessories','Freight','Taxes and duties',
+    'Lead time','Delivery date','Quote valid until','Warranty and returns','Seller authorisation','Quote reference'];
+  const open=terms.map(()=>'Unconfirmed');
+  return [header.concat(terms),...rows.map(row=>row.concat(open))]
+    .map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+$('maker-download').onclick=()=>{
+  const header=['Manufacturer','Model','Source','Checked','Status','Sample units','Potential repeat units',
+    'Destination','Driver documentation','Reason to consider','Question'];
+  const rows=makers.map(c=>[c.part.maker,c.part.model,c.url,sample.checked,'Public documentation only - no contact or quote',
+    1,10,'Munich, Germany',c.part.driver_url,c.note,c.question]);
+  saveFile('fieldtheory-manufacturers.csv','\ufeff'+comparisonCsv(header,rows),'text/csv');
+};
+function supplierComparison(r){
+  const header=['Manufacturer','Model','Seller','Channel','Listing','Source','Checked','Status','Units','Use',
+    'Seller question','Engineering question'];
+  const rows=sample.candidates.map(c=>[sensor.maker,sensor.model,c.name,c.channel,c.listing,c.url,sample.checked,
+    'Public listing only - no contact or quote',r.n,r.bench?'Bench validation':'Robot deployment',
+    c.question,r.question]);
+  return comparisonCsv(header,rows);
+}
+$('supplier-download').onclick=()=>{
+  const r=currentReview();
+  if(r)saveFile('fieldtheory-e1r-suppliers.csv','\ufeff'+supplierComparison(r),'text/csv');
+};
+const references=[
+  [sensor.listing,'LiDAR'],[sample.accessory.url,'Accessory kit'],
+  [sensor.driver_url,'Manual'],[sample.sdk,'SDK']
+];
+$('evidence').innerHTML='Illustrative document review · '+sample.reviewed+' · '+references.map(([url,name])=>link(url,name)).join(' · ');
+function reviewExample(mode,n){
+  if(!Number.isInteger(n)||n<1||n>9999)return null;
+  const bench=mode==='bench';
+  const accessory=sample.accessory.price_usd;
+  const cost=bench
+    ? usd(n*(sensor.amount+accessory))+' for '+n+' × ('+usd(sensor.amount)+' device + '+usd(accessory)+' kit)'
+    : usd(n*sensor.amount)+' for '+n+' × '+usd(sensor.amount)+(n===1?' device':' devices')+', plus an unquoted interface';
+  const decision=bench?'Check the bundle before buying.':'Hold the deployment order.';
+  const question=bench
+    ? 'Confirm whether the 3.5 m kit is included. This estimate assumes a separate kit for each device.'
+    : 'Ask for the production interface, power and harness part numbers, operating limits and individual prices.';
+  const questions=[bench
+    ? 'Is the 3.5 m validation kit included? List the separate kit price if excluded. / 是否含 3.5 米调试验证套件？若不含，请单独报价。'
+    : 'Quote deployment-rated interface, power and harness parts with operating limits. / 请列出适用于实际部署的接口盒、电源及线束料号、报价与使用条件。',
+    'Which E1R firmware and ROS 2 driver versions were tested together? / 请提供配套测试过的 E1R 固件及 ROS 2 驱动版本。'];
+  return {cost,decision,question,questions,n,bench};
+}
+function currentReview(){return reviewExample($('use-case').value,Number($('units').value))}
+function refreshReview(){
+  const review=currentReview();
+  $('supplier-download').disabled=$('sample-download').disabled=$('sample-rfq').disabled=!review;
+  $('verdict').textContent=review
+    ? review.decision+' '+review.cost+'. List prices only. Confirm volume pricing, freight and taxes.'
+    : 'Enter a whole number of units from 1 to 9,999.';
+  $('question').textContent=review?review.question:'';
+}
+$('units').oninput=$('use-case').onchange=refreshReview;
+$('sample-rfq').onclick=()=>{
+  const r=currentReview();
+  if(r)quote([{...sensor,quantity:r.n}],r.questions);
+};
+$('sample-download').onclick=()=>{
+  const r=currentReview();
+  if(!r)return;
+  const lines=['FieldTheory · Illustrative E1R review · '+sample.reviewed,
+    r.bench?'Bench validation':'Robot deployment','Host interface · RJ45 Ethernet',
+    r.decision,r.cost,'Indicative USD list prices only. Confirm freight, taxes and volume terms.',
+    '', 'The E1R uses 1000BASE-T1. The 3.5 m accessory kit is for debugging and validation only.',
+    r.question,sensor.driver_notes,...r.questions,'',
+    'Check timestamps, packet loss and restart recovery on one unit before scaling.',
+    'No physical test or supplier confirmation has been performed.','',
+    ...references.map(([url,name])=>name+' · '+url)];
+  saveFile('fieldtheory-e1r-review.txt',lines.join('\n'),'text/plain');
+};
+refreshReview();
+
+const platforms={
+  bench:{
+    model:'G1-A Standard',
+    purpose:'Use a fixed base when the task stays at one workstation. Measure the reach from the mounting point to both bins.',
+    hardware:'Ask for a base drawing, mounting hardware, power supply and a hand on each side. Check reach with the selected fingers fitted.',
+    software:'Check access to head and chest images, joint feedback and hand commands. Calibrate both cameras to the work surface.',
+    test:'Record repeated transfers between two bins. Replay each grasp with joint states and both images on one timeline.',
+    questions:['Confirm fixed-base mounting and workspace drawings / 请提供固定底座安装图及工作空间图']
+  },
+  mobile:{
+    model:'G1-D Flagship',
+    purpose:'Choose the powered chassis for work at multiple stations. Unitree lists a manually moved chassis for the Standard version.',
+    hardware:'Specify the Flagship chassis, lift column and end effectors. Confirm chassis cameras, LiDAR and charging equipment in the quote.',
+    software:'Check chassis and lift interfaces. Record base pose, lift height, camera frames and arm state against a common clock.',
+    test:'Repeat a transfer after returning to the same station. Compare docking error with the gripper’s position error.',
+    questions:['Confirm powered chassis, lift, LiDAR and charging equipment / 请确认动力底盘、升降柱、激光雷达及充电设备']
+  },
+  walk:{
+    model:'G1 EDU',
+    purpose:'Choose a biped if walking or whole-body balance is part of the research. Ask for an EDU quote with the required development access.',
+    hardware:'Request the exact arm and wrist configuration, a left and right Dex3-1 hand, fingertip sensing options and the onboard computer.',
+    software:'Confirm SDK, firmware and camera access. Match joint names and limits to the simulator before recording physical demonstrations.',
+    test:'Replay a simulated grasp first. On the physical setup, compare image timestamps, hand commands and joint feedback for missing or delayed samples.',
+    questions:['Confirm EDU SDK access and the exact arm and wrist configuration / 请确认教育版 SDK 权限及手臂、腕部配置',
+      'Quote left and right hands with tactile options separately / 请分别列出左右手及触觉选件价格']
+  }
+};
+function platformParts(key){
+  const models=[platforms[key].model];
+  if(key==='walk')models.push('Dex3-1');
+  return models.map(model=>({...items.find(r=>r.maker==='Unitree' && r.model===model),quantity:model==='Dex3-1'?2:1}));
+}
+function showPlatform(key){
+  const p=platforms[key],rows=platformParts(key);
+  for(const b of $('motion').children)b.setAttribute('aria-pressed',b.dataset.platform===key);
+  const references=rows.map(r=>link(r.url,r.model)).join(' · ');
+  const software=key==='walk'?' · '+link('https://www.unitree.com/g1/','G1 options')+' · '+link('https://github.com/unitreerobotics/xr_teleoperate','Teleoperation & recording'):'';
+  $('platform').innerHTML=`<p class="finding"><strong>Unitree ${esc(p.model)}</strong> · ${esc(p.purpose)}</p>
+    <div class="grid">${[['What to order',p.hardware],['What to integrate',p.software],['First test',p.test]].map(([title,copy])=>
+      `<div><h4>${title}</h4><p>${esc(copy)}</p></div>`).join('')}</div>
+    <div class="row"><button class="primary" data-rfq="${key}">Download enquiry · English / 中文</button>
+    <button data-parts="${key}">Review parts</button></div>
+    <p class="caption">Unitree documentation · ${references}${software}</p>`;
+}
+$('motion').onclick=e=>{if(e.target.dataset.platform)showPlatform(e.target.dataset.platform)};
+$('platform').onclick=e=>{
+  const {rfq,parts}=e.target.dataset;
+  if(parts)inspect(platformParts(parts),'Humanoid hardware');
+  if(rfq)quote(platformParts(rfq),[...platforms[rfq].questions,
+    'Which camera streams, joint states and timestamps are accessible? / 可读取哪些相机图像、关节状态和时间戳？']);
+};
+showPlatform('walk');
+
+const ev=D.evaluation;
+$('note').textContent=`Compare three sensor packages for a ${D.robot} autonomous mobile robot (AMR). The £${D.budget.toLocaleString('en-GB')} budget covers sensors only. Coverage is simulated. Allow separately for mounts, compute, adapters and delivery.`;
+$('assumptions').textContent=`FT-AMR-001 · Simulated geometry. A ${2*ev.half_extent_m} × ${2*ev.half_extent_m} m grid samples ${ev.samples.toLocaleString('en-GB')} positions outside the footprint every ${ev.grid_step_m} m. Forward and reverse views use straight strips as wide as the robot. The obstacle test uses a ${ev.detection.object_width_m*100} cm wide target and requires ${ev.detection.min_returns} returns where angular resolution is known. The sensor-height view tests geometry at each sensor’s own height.`;
+const pct=n=>(n*100).toFixed(1)+'%';
+function zoneStats(cells,zone){
+  const z=D.zones;
+  let seen=0,total=0;
+  const paths={'1':'','0':'',B:'',outside:''};
+  cells.forEach((row,y)=>[...row].forEach((v,x)=>{
+    const active=zone==='all'||(y>=z.top&&y<z.bottom&&(zone==='front'?x>=z.front:x<z.rear));
+    if(active&&v!=='B'){total++;if(v==='1')seen++}
+    paths[active||v==='B'?v:'outside']+=`M${x} ${y}h.84v.84h-.84z`;
+  }));
+  return {paths,seen,total,coverage:seen/total,size:cells.length};
+}
+function map({paths,size},description,mounts){
+  const centre=size/2;
+  const markers=mounts.map(m=>{
+    const x=centre+m.x_m/ev.grid_step_m,y=centre-m.y_m/ev.grid_step_m;
+    return `<circle cx="${x}" cy="${y}" r=".72" fill="#ffbe48" stroke="#362c1d" stroke-width=".2"><title>${esc(m.topic)}</title></circle>`;
+  }).join('');
+  return `<svg class="map" role="img" aria-label="${esc(description)}" viewBox="0 0 ${size} ${size}">
+    <path fill="#edf1ef" d="${paths.outside}"/><path fill="#bac9d1" d="${paths['0']}"/>
+    <path fill="#008371" d="${paths['1']}"/><path fill="#112638" d="${paths.B}"/>
+    <path stroke="white" stroke-width=".6" fill="none" transform="translate(${size/2} ${size/2})" d="M-2 0H2M.5-1.5 2 0 .5 1.5"/>${markers}</svg>`;
+}
+function parts(k){
+  return k.lines.map(l=>({...D.products.find(p=>p.id===l.profile),quantity:l.qty}));
+}
+const layouts={
+  D:{check:'Confirm both serial adapters and assign a persistent port to each corner scanner.',
+     question:'Confirm two serial adapters and USB camera cable / 请确认两个串口适配器及相机 USB 线缆'},
+  E:{check:'Quote a deployment interface and four carrier boards. The 3.5 m kit is for validation only.',
+     question:'Quote a deployment-rated 1000BASE-T1 interface and four ToF boards separately / 请单独报价适用于实际部署的车载以太网接口盒及四块 ToF 模组板'},
+  F:{check:'Check both depth cameras can stream together on the host. Verify rear coverage near the bumper.',
+     question:'Specify USB requirements and cables for both depth cameras / 请提供两台深度相机的 USB 要求及线缆清单'}
+};
+function designs(layer,zone){
+  const stats=D.kits.map(k=>zoneStats(k.maps[layer],zone));
+  const best=Math.max(...stats.map(s=>s.seen));
+  const leaders=D.kits.filter((k,i)=>stats[i].seen===best).sort((a,b)=>a.total-b.total);
+  const first=leaders[0];
+  const gap=stats[0].total-best;
+  const comparison=best===0?'No layout covers this area.':leaders.length===1?`Layout ${first.id} covers the most samples.`:
+    `Layouts ${leaders.map(k=>k.id).join(' and ')} tie on coverage. ${first.id} has the lower sensor estimate.`;
+  const onlyRearCamera=zone==='rear'&&layer==='obstacle_0.05m'&&first.id==='F'&&stats.filter(a=>a.seen>0).length===1&&best>0;
+  const finding=onlyRearCamera?
+    'Only layout F sees a 5 cm target in the reverse path. Test the area closest to the rear bumper first.':comparison;
+  $('finding').textContent=finding+' '+(gap?`${gap} of ${stats[0].total} positions remain unseen in the best layout.`:'Full geometric coverage here does not establish real detection performance.');
+  $('kits').innerHTML=D.kits.map((k,i)=>{
+    const a=stats[i];
+    const score=pct(a.coverage);
+    return `<article><small>Layout ${esc(k.id)} · ${money(k.total)} estimated</small><h3>${esc(k.name)}</h3>
+      ${map(a,k.name+' · '+score+' visible',k.mounts)}
+      <div class="row between"><strong>${score}</strong><small>${a.seen} / ${a.total} visible</small></div>
+      <p>${parts(k).map(r=>r.quantity+' × '+esc(r.maker+' '+r.model)+(r.package?' (bare chip)':'')).join('<br>')}</p>
+      <p>${esc(layouts[k.id].check)}</p>
+      <details><summary>Mount positions</summary>
+      <p>Metres from the footprint centre at floor level. X forward, Y left, Z up. Positive pitch tilts down.</p>
+      ${k.mounts.map(m=>`<p><b>${esc(m.topic)}</b><br>XYZ (${m.x_m}, ${m.y_m}, ${m.z_m})<br>Yaw ${m.yaw_deg}° · Pitch ${m.pitch_deg??0}°</p>`).join('')}</details>
+      <div class="end"><button data-kit="${i}">Review parts &amp; export</button>
+      <button data-quote="${i}">Enquiry · English / 中文 ↓</button></div></article>`;
+  }).join('');
+}
+$('zone').onchange=$('layer').onchange=()=>designs($('layer').value,$('zone').value);
+$('kits').onclick=e=>{
+  const {kit,quote:idx}=e.target.dataset;
+  if(kit!=null)inspect(parts(D.kits[kit]),D.kits[kit].name);
+  if(idx!=null)quote(parts(D.kits[idx]),[layouts[D.kits[idx].id].question]);
+};
+designs('obstacle_0.05m','rear');
+</script>
+</body>
+</html>
