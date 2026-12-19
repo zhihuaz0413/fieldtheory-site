@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FieldTheory — Find robotics suppliers in China</title>
-<meta name="description" content="Your robotics supply chain manager in China. Find manufacturers, compare quotes and coordinate samples and repeat orders with engineering support in Europe.">
+<title>FieldTheory — Find hardware suppliers in China</title>
+<meta name="description" content="Your hardware supply chain manager in China for robotics, autonomous driving, AI glasses, sensors and smart devices. Find manufacturers, compare quotes and coordinate samples and repeat orders with engineering support in Europe.">
 <meta name="theme-color" content="#006b53">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FieldTheory — Find robotics suppliers in China">
-<meta property="og:description" content="Find manufacturers, compare quotes and arrange samples for your robot with a sourcing team in China and Europe.">
+<meta property="og:title" content="FieldTheory — Find hardware suppliers in China">
+<meta property="og:description" content="Find manufacturers, compare quotes and arrange samples for robots, vehicles, AI glasses and smart devices with a sourcing team in China and Europe.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23006b53'/%3E%3Cpath fill='white' d='M8 12L32 5v5L8 17zm0 8 20-6v5L8 25zm0 8 11-3v5L8 33z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -170,6 +170,7 @@ footer{font-size:13px;border-top:1px solid var(--line);padding:20px 0}
 }
 #service{border-top:1px solid var(--line);padding:30px 0 44px}
 #service h2{font-size:24px}
+#sectors .grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 #steps{margin:24px 0 26px;gap:32px}
 #steps article{gap:6px}
 #steps small{font:600 13px/1.5 ui-monospace,monospace}
@@ -213,13 +214,23 @@ button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="#"><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#006b53" d="M0 8 29 0v6L0 14zm0 9 24-7v6L0 23zm0 9 12-4v6L0 32z"/></svg>FieldTheory</a>
-<nav aria-label="Main"><a href="#service">How it works</a><a href="#catalogue">Hardware</a><a href="#examples">Examples</a><a href="#team">Our team</a><button class="action" id="start">Sourcing brief</button></nav></div></header>
+<nav aria-label="Main"><a href="#sectors">What we source</a><a href="#service">How it works</a><a href="#catalogue">Hardware</a><a href="#examples">Examples</a><a href="#team">Our team</a><button class="action" id="start">Sourcing brief</button></nav></div></header>
 <main class="wrap">
 <section class="intro">
   <div class="kicker">Your supply chain team in China</div>
-  <h1>You design the robot. <span>We source the parts.</span></h1>
-  <p>Start with a sketch, a specification or a parts list. Our team in Beijing, Shanghai and Shenzhen finds manufacturers, compares quotes and arranges samples for your build.</p>
+  <h1>You design the product. <span>We source the parts.</span></h1>
+  <p>Start with a sketch, a specification or a parts list. Our team in Beijing, Shanghai and Shenzhen finds manufacturers, compares quotes and arranges samples for robots, vehicles, AI glasses and smart devices.</p>
   <div class="row"><button class="action" id="find-supplier">Find a supplier →</button><a id="see-sample" href="#sample">View a sample shortlist ↓</a></div>
+</section>
+<section id="sectors" aria-labelledby="sectors-heading">
+  <h2 id="sectors-heading">What we source</h2>
+  <div class="grid">
+    <article><h3>Robots</h3><p>Humanoid, industrial and service robots and robot dogs: actuators, grippers, hands, batteries and drive parts.</p></article>
+    <article><h3>Autonomous driving</h3><p>Robotaxis, smart cars and test fleets: LiDAR, cameras, compute enclosures, harnesses and sensor mounts.</p></article>
+    <article><h3>AI and AR glasses</h3><p>AI, AR and VR glasses and wearables: optics, displays, camera modules, batteries and enclosures.</p></article>
+    <article><h3>Chips, vision and sensors</h3><p>AI chips and boards, robot vision, LiDAR and other sensors: modules, evaluation kits, lenses and cables.</p></article>
+    <article><h3>AI devices</h3><p>AI consumer electronics, companion devices and other smart products: PCBs, displays, speakers and housings.</p></article>
+  </div>
 </section>
 <dialog id="part-dialog" aria-labelledby="part-name">
   <div class="row between details-bar"><h3 id="part-name"></h3><button id="close-part">Close</button></div>
@@ -237,9 +248,9 @@ button:disabled{opacity:.5;cursor:default}
 <section id="service" aria-labelledby="offer-heading">
   <h2 id="offer-heading">How we find your supplier</h2>
   <div class="grid" id="steps">
-    <article><small>01</small><h3>Define the requirement</h3><p>Tell us what the robot needs to do, how many units you need and where they’ll go. We turn that into a specification you can approve.</p></article>
+    <article><small>01</small><h3>Define the requirement</h3><p>Tell us what the product needs to do, how many units you need and where they’ll go. We turn that into a specification you can approve.</p></article>
     <article><small>02</small><h3>Compare supplier offers</h3><p>We request quotes in Chinese and give you a shortlist in English. Compare sample prices, minimum orders, lead times and driver support side by side.</p></article>
-    <article><small>03</small><h3>Test a sample</h3><p>We introduce you to the supplier and coordinate the sample. You buy directly. Our engineers can help test it on your robot before you place a larger order.</p></article>
+    <article><small>03</small><h3>Test a sample</h3><p>We introduce you to the supplier and coordinate the sample. You buy directly. Our engineers can help test it in your product before you place a larger order.</p></article>
   </div>
   <details id="sample" class="fold">
     <summary>Sample supplier shortlist · 3D LiDAR for a warehouse robot</summary>
@@ -285,7 +296,7 @@ button:disabled{opacity:.5;cursor:default}
   </details>
 </section>
 <section id="catalogue" aria-label="Hardware catalogue">
-<h2>Explore robotics hardware</h2>
+<h2>Explore hardware</h2>
 <p>Explore a supplier search for a component, or save parts from the catalogue to your brief.</p>
 <div class="row component-links" role="group" aria-label="Example component searches">
   <button id="part-camera" aria-haspopup="dialog">Stereo camera →</button>
