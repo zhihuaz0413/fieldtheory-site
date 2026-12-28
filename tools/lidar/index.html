@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lidar model simulator</title>
+<meta name="description" content="Compare what 140 real lidar models would see from a robot or a car, simulated from published specs.">
+<meta name="claude:search" content="Interactive simulator that compares real lidar sensors side by side. Pick two models, a warehouse, outdoor, city or motorway scene and the weather, and see the 3D point cloud each would produce. Includes a ranking of detection distance and the specs, assumptions and sources of each model. Dark point cloud views on a white page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a17);--ink:light-dark(#182824,#e6efec);--mut:light-dark(#576762,#9db0aa);--line:light-dark(#dfe6e3,#2a3a35);--tint:light-dark(#f3f8f6,#17241f);--green:light-dark(#006b53,#3fb894);--soft:light-dark(#a9cfc3,#2c5e4f);--on:light-dark(#fff,#08120f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:20px 16px 48px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05;letter-spacing:-.03em;font-weight:650}h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}h3{font-size:18px;line-height:1.3}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--green)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;margin:16px 0 14px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);flex:1 1 150px}
+select,button,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+button{cursor:pointer;width:auto;padding-inline:14px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.view{position:relative;background:#0f1b17;border-radius:10px;overflow:hidden;height:min(56vh,480px)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.view p{position:absolute;left:12px;bottom:10px;color:#dfe9e6;font-size:14px;pointer-events:none;text-shadow:0 0 4px #000}
+.view .busy{bottom:auto;top:10px}
+.pick{margin-bottom:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:10px 0 0;color:var(--mut)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+dl{display:grid;grid-template-columns:1fr auto;margin:12px 0 0;font-size:15px}
+dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{text-align:right;font-variant-numeric:tabular-nums}
+section{margin-top:44px}
+#rank{margin-top:14px;max-height:620px;overflow-y:auto;border-block:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(130px,270px) 1fr 62px;gap:10px;align-items:center;width:100%;min-height:36px;border:0;border-radius:0;padding:3px 4px;text-align:left;font-size:14px}
+.r:hover{background:var(--tint)}.r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r b{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--green)}.r b.est{background:var(--soft)}
+.r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.r.on{background:var(--tint);font-weight:650}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+ul{padding-left:20px;margin:8px 0 0}li{margin:4px 0;font-size:15px;overflow-wrap:anywhere}
+.spec h3+p{margin:4px 0 0}
+@media(max-width:640px){.two.stackable{grid-template-columns:1fr}.view{height:42vh}.r{grid-template-columns:128px 1fr 56px}}
+</style></head><body>
+<div style="font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;border-bottom:1px solid #dfe6e3;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="../../" style="color:#006b53;text-decoration:none;font-weight:600">← FieldTheory</a><span style="color:#576762">Free tool from FieldTheory, your hardware sourcing team in China. <a href="../../#tools" style="color:#006b53">More tools</a> · <a href="../../" style="color:#006b53">Find a supplier</a></span></div>
+<main>
+<h1>Lidar model simulator</h1>
+<p class="mut" id="lead" style="margin-top:8px">Loading models…</p>
+<div class="bar">
+<label>Scene<select id="scene"></select></label>
+<label>Sensor position<select id="mount"></select></label>
+<label>Weather<select id="weather"><option value="clear">Clear</option><option value="rain">Rain, 10 mm/h</option><option value="heavy_rain">Heavy rain, 50 mm/h</option><option value="fog">Fog, 200 m visibility</option><option value="dense_fog">Dense fog, 50 m visibility</option></select></label>
+<label>Time collected<select id="frames"><option value="1">1 frame</option><option value="3">3 frames</option><option value="5">5 frames</option></select></label>
+</div>
+<div class="two stackable" id="views"></div>
+<div class="key" id="key"></div>
+<section><h2>How far each model sees a target</h2>
+<p class="mut" style="margin-top:6px">Distance up to which the target returns at least 5 points in every frame, straight ahead in clear weather. Select a row to load it on the left.</p>
+<div class="seg" id="targets"></div>
+<p class="key"><span><i style="background:var(--green)"></i>Range at a stated reflectivity is published</span><span><i style="background:var(--soft)"></i>Estimated from the maximum range only</span></p>
+<div id="rank"></div></section>
+<section><h2>Specs, assumptions and sources</h2><div class="two stackable" id="specs" style="margin-top:14px"></div></section>
+</main>
+<script src="sim.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const KIND = {spinning_3d:'Spinning 3D',hemispherical_3d:'Wide or dome 3D',solid_state:'Solid state or mirror scan',flash:'Flash or electronic scan',fmcw:'FMCW (measures speed)',scanning_2d:'2D scanner',safety_2d:'2D safety scanner'};
+const SCENE = {warehouse_amr:'Warehouse robot',outdoor_quadruped:'Legged robot outdoors',urban_intersection:'City junction',highway:'Motorway'};
+const START = {warehouse_amr:['hesai-jt128','livox-mid360'],outdoor_quadruped:['robosense-airy-192','unitree-l2'],urban_intersection:['hesai-ot128','velodyne-vlp16'],highway:['hesai-atx','robosense-em4']};
+const VIEW = {warehouse_amr:[4,0,.8,9,200,32],outdoor_quadruped:[5,0,.8,13,205,30],urban_intersection:[16,0,1,42,205,32],highway:[45,0,1,75,195,20]};
+const GROUPS = [['People, cyclists, animals',['pedestrian','cyclist','animal'],[.851,.349,.149]],['Vehicles',['car','bus','truck','forklift'],[.224,.529,.898]],['Low or thin obstacles',['low_obstacle','road_hazard','pole','overhang','kerb','stairs','furniture','glass'],[.1,.62,.44]],['Buildings, goods, signs, plants',null,[.62,.68,.66]],['Ground',['ground'],[.33,.4,.38]],['False returns',null,[1,1,1]]];
+const TARGET = {driving:[['car_dark','Dark car'],['pedestrian','Pedestrian'],['tyre_on_road','Tyre on the road']],robotics:[['person_leg','Lower legs'],['pedestrian','Pedestrian'],['box_10cm','10 cm box']]};
+const nice = s => { s = s.replace(/_/g, ' ').replace(/^ped /, 'pedestrian, ').replace(/(\d+)$/, (_, n) => ' ' + (+n + 1)); return s[0].toUpperCase() + s.slice(1); };
+const S = {scene:'urban_intersection',ids:[...START.urban_intersection],use:'driving',target:'car_dark'};
+let M = {}, C = {}, W = {}, data = {beams:{},scans:{}}, cam, panes = [], job = 0;
+
+const VS = 'attribute vec3 p;attribute vec3 c;uniform mat4 m;uniform float s;varying vec3 v;void main(){gl_Position=m*vec4(p,1.);gl_PointSize=s;v=c;}';
+const FS = 'precision mediump float;varying vec3 v;void main(){gl_FragColor=vec4(v,1.);}';
+function pane(el) {
+  const cv = el.querySelector('canvas'), gl = cv.getContext('webgl', {antialias:true, preserveDrawingBuffer:true});
+  if (!gl) { el.querySelector('.cap').textContent = 'This browser cannot draw 3D graphics (WebGL is off).'; return {draw(){}, set(){}}; }
+  const pr = gl.createProgram();
+  [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(([t,src]) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); });
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const P = gl.getAttribLocation(pr,'p'), Q = gl.getAttribLocation(pr,'c'), Um = gl.getUniformLocation(pr,'m'), Us = gl.getUniformLocation(pr,'s'), buf = [0,1].map(() => ({b:gl.createBuffer(),n:0}));
+  gl.enableVertexAttribArray(P); gl.enableVertexAttribArray(Q); gl.enable(gl.DEPTH_TEST);
+  const o = {
+    set(points, lines) { [points, lines].forEach((a, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf[i].b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); buf[i].n = a.length / 6; }); o.draw(); },
+    draw() {
+      const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+      if (!w || !h) return;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h); gl.clearColor(.059, .106, .09, 1); gl.clear(16640); gl.uniformMatrix4fv(Um, false, matrix(w / h)); gl.uniform1f(Us, (buf[0].n > 150000 ? 1.1 : buf[0].n > 20000 ? 1.6 : 2.4) * d);
+      [gl.POINTS, gl.LINES].forEach((t, i) => { if (!buf[i].n) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf[i].b); gl.vertexAttribPointer(P, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(Q, 3, gl.FLOAT, false, 24, 12); gl.drawArrays(t, 0, buf[i].n); });
+    }};
+  let last = new Map();
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); last.set(e.pointerId, [e.clientX, e.clientY]); });
+  for (const n of ['pointerup','pointercancel']) cv.addEventListener(n, e => last.delete(e.pointerId));
+  cv.addEventListener('pointermove', e => {
+    const q = last.get(e.pointerId); if (!q) return;
+    const dx = e.clientX - q[0], dy = e.clientY - q[1];
+    if (last.size === 2) { const z = [...last].find(([i]) => i !== e.pointerId)[1], a = Math.hypot(q[0]-z[0], q[1]-z[1]), b = Math.hypot(e.clientX-z[0], e.clientY-z[1]); cam.d *= a / Math.max(b, 1); }
+    else if (e.shiftKey || e.buttons === 2) pan(-dx, dy); else { cam.az -= dx * .4; cam.el = Math.min(89, Math.max(-5, cam.el + dy * .3)); }
+    last.set(e.pointerId, [e.clientX, e.clientY]); redraw();
+  });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('wheel', e => { e.preventDefault(); cam.d = Math.min(400, Math.max(1, cam.d * Math.exp(e.deltaY * .001))); redraw(); }, {passive:false});
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key]; if (k) { cam.az += k[0]; cam.el = Math.min(89, Math.max(-5, cam.el + k[1])); } else if (e.key === '+') cam.d *= .85; else if (e.key === '-') cam.d /= .85; else return; e.preventDefault(); redraw(); });
+  return o;
+}
+function pan(x, y) { const a = cam.az * Math.PI / 180, s = cam.d * .0015; cam.t[0] += (-Math.sin(a) * x - Math.cos(a) * y) * s; cam.t[1] += (Math.cos(a) * x - Math.sin(a) * y) * s; }
+function matrix(asp) {
+  const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180, b = [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)], r = [-Math.sin(a), Math.cos(a), 0], u = [b[1]*r[2]-b[2]*r[1], b[2]*r[0]-b[0]*r[2], b[0]*r[1]-b[1]*r[0]];
+  const eye = cam.t.map((v, i) => v + b[i] * cam.d), dot = v => -(v[0]*eye[0] + v[1]*eye[1] + v[2]*eye[2]), f = 1.9, n = .1, F = 1500, A = (F+n)/(n-F), B = 2*F*n/(n-F), fx = f / Math.max(asp, 1), fy = fx * asp;
+  return new Float32Array([fx*r[0],fy*u[0],A*b[0],-b[0], fx*r[1],fy*u[1],A*b[1],-b[1], fx*r[2],fy*u[2],A*b[2],-b[2], fx*dot(r),fy*dot(u),A*dot(b)+B,-dot(b)]);
+}
+let queued = false;
+function redraw() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; panes.forEach(p => p.draw()); }); } }
+const group = c => { const i = GROUPS.findIndex(g => g[1]?.includes(c)); return i < 0 ? 3 : i; };
+function outline(objs) {
+  const L = [];
+  for (const o of objs) {
+    if (o.shape === 'plane' || o.shape === 'sphere') continue;
+    const k = [];
+    for (let i = 0; i < 8; i++) { const v = [i&1?1:-1, i&2?1:-1, i&4?1:-1].map((s, j) => s * o.h[j]); k.push([0,1,2].map(j => o.pos[j] + o.R[j*3]*v[0] + o.R[j*3+1]*v[1] + o.R[j*3+2]*v[2])); }
+    const c = o.ego ? [.45,.75,.65] : [.13,.21,.185];
+    for (const [a, b] of [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]]) L.push(...k[a], ...c, ...k[b], ...c);
+  }
+  return new Float32Array(L);
+}
+const num = (v, u = '') => v == null ? 'not published' : (+v).toLocaleString('en', {maximumFractionDigits:2}) + u;
+function seen(r) { // points per whole object, named by the part before the slash
+  const t = {};
+  r.objs.forEach((o, i) => { const g = group(o.cls); if (o.ego || g > 2 || o.cls === 'kerb') return; const n = o.name.split('/')[0]; (t[n] ||= {n:0, d:Math.hypot(o.pos[0], o.pos[1])}).n += r.counts[i] * r.scale; });
+  return Object.entries(t).sort((a, b) => a[1].d - b[1].d);
+}
+function simulate() {
+  const mine = ++job, sc = C[S.scene], f = +$('frames').value;
+  S.ids.forEach((id, i) => { $('busy' + i).textContent = 'Simulating…'; $('cap' + i).textContent = ''; });
+  const next = i => setTimeout(() => {
+    if (mine !== job || i > 1) return;
+    const m = M[S.ids[i]], r = LidarSim.run(m, sc, $('mount').value, W[$('weather').value], data, {frames:f}), a = new Float32Array(r.idx.length * 6);
+    for (let k = 0; k < r.idx.length; k++) { a.set(r.xyz.subarray(k*3, k*3+3), k*6); a.set(GROUPS[r.idx[k] < 0 ? 5 : group(r.objs[r.idx[k]].cls)][2], k*6+3); }
+    panes[i].set(a, outline(r.objs)); $('busy' + i).textContent = '';
+    $('cap' + i).textContent = `${Math.round(r.returns * r.scale).toLocaleString('en')} points in ${num(f / m.p.hz * 1000, ' ms')}` + (r.step > 1 ? `, 1 in ${Math.round(r.scale)} drawn` : '');
+    $('stat' + i).innerHTML = seen(r).map(([n, v]) => `<dt>${esc(nice(n))}, ${v.d.toFixed(0)} m away</dt><dd>${Math.round(v.n).toLocaleString('en')} points</dd>`).join('');
+    next(i + 1);
+  }, 20);
+  next(0);
+}
+function spec(m) {
+  const g = m.geometry, r = m.ranging, v = g.v_fov_min_deg != null ? `${g.v_fov_min_deg}° to ${g.v_fov_max_deg}°` : g.v_fov_deg != null ? `${g.v_fov_deg}° total` : 'none, single plane';
+  const rows = [['Type', KIND[m.class]], ['Status', nice(m.status)], ['Range by target reflectivity', r.range_points.map(p => `${p.range_m} m at ${p.reflectivity * 100}%`).join(', ') || 'not published'], ['Maximum range', num(r.max_range_m, ' m')], ['Minimum range', num(r.min_range_m, ' m')], ['Horizontal field of view', num(g.h_fov_deg, '°')], ['Vertical field of view', g.v_fov_deg == null && !/2d/.test(m.class) ? 'not published' : v], ['Points per second, single return', num(r.points_per_s)], ['Range noise (1σ)', r.precision_1sigma_m == null ? 'not published' : num(r.precision_1sigma_m * 100, ' cm')], ['Wavelength', num(r.wavelength_nm, ' nm').replace(',', '')], ['Weight', num(m.physical.weight_g, ' g')], ['Power', num(m.physical.power_w, ' W')]];
+  return `<div class="spec"><h3>${esc(m.manufacturer)} ${esc(m.model)}</h3><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${m.assumptions.length || m.notes ? `<ul>${[...m.assumptions, m.notes].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="mut" style="margin-top:10px">Sources: ${m.sources.map(s => `<a href="${esc(s)}">${esc(new URL(s).hostname.replace('www.', ''))}</a>`).join(', ')}</p></div>`;
+}
+function rank() {
+  $('targets').innerHTML = ['driving','robotics'].map(u => TARGET[u].map(([t, n]) => `<button id="t-${u}-${t}" data-u="${u}" data-t="${t}" aria-pressed="${S.use === u && S.target === t}">${n}, from a ${u === 'driving' ? 'car' : 'robot'}</button>`).join('')).join('');
+  const rows = Object.values(M).filter(m => m.far[S.use]).map(m => [m, m.far[S.use][S.target] || 0]).sort((a, b) => b[1] - a[1]), top = rows[0][1];
+  $('rank').innerHTML = rows.map(([m, d]) => { const n = `${m.manufacturer.replace(/ \(.*/, '')} ${m.model}`; return `<button class="r${S.ids.includes(m.id) ? ' on' : ''}" data-id="${m.id}" title="${esc(n)}: ${d ? d + ' m' : 'fewer than 5 points at any distance'}"><span>${esc(n)}</span><div><b class="${m.ranging.range_points.length ? '' : 'est'}" style="width:${d / top * 100}%"></b></div><em>${d ? (d < 10 ? d.toFixed(1) : d.toFixed(0)) + ' m' : 'none'}</em></button>`; }).join('');
+}
+function choose() {
+  S.ids.forEach((id, i) => $('m' + i).value = id);
+  $('specs').innerHTML = S.ids.map(id => spec(M[id])).join(''); const y = $('rank').scrollTop; rank(); $('rank').scrollTop = y; simulate();
+}
+function setScene(s, keep) {
+  S.scene = s; if (!keep) S.ids = [...START[s]]; $('scene').value = s;
+  const v = VIEW[s]; cam = {t:v.slice(0, 3), d:v[3], az:v[4], el:v[5]};
+  $('mount').innerHTML = Object.keys(C[s].ego.mounts).map(m => `<option value="${m}">${nice(m)}</option>`).join('');
+  const u = C[s].use; if (S.use !== u) { S.use = u; S.target = TARGET[u][0][0]; }
+  choose();
+}
+async function boot() {
+  const files = ['models','beams','scans','scenes','weather'], got = await Promise.all(files.map(f => fetch(f + '.json').then(r => { if (!r.ok) throw Error(f + '.json: ' + r.status); return r.json(); })));
+  M = Object.fromEntries(got[0].map(m => [m.id, m])); got[1].forEach(b => data.beams[b.id] = b); got[2].forEach(s => data.scans[s.id] = LidarSim.decode(s.b64)); C = Object.fromEntries(got[3].map(s => [s.name, s])); W = Object.fromEntries(got[4].map(w => [w.id, w]));
+  const all = Object.values(M), ok = all.filter(m => m.sim);
+  $('lead').textContent = `${ok.length} real sensors, simulated from their published specs. Drag to turn, scroll or pinch to zoom, Shift-drag to move. ${all.length - ok.length} more are in the catalog without enough public data to simulate: ${all.filter(m => !m.sim).map(m => m.model).join(', ')}.`;
+  const opt = Object.entries(KIND).map(([k, n]) => `<optgroup label="${n}">${ok.filter(m => m.class === k).sort((a, b) => a.manufacturer.localeCompare(b.manufacturer)).map(m => `<option value="${m.id}">${esc(m.manufacturer)} ${esc(m.model)}</option>`).join('')}</optgroup>`).join('');
+  $('views').innerHTML = [0, 1].map(i => `<div><label class="pick">${i ? 'Right' : 'Left'} sensor<select id="m${i}">${opt}</select></label><div class="view"><canvas tabindex="0" role="img" aria-label="Point cloud of the ${i ? 'right' : 'left'} sensor. Arrow keys turn the view, plus and minus zoom."></canvas><p class="busy" id="busy${i}"></p><p class="cap" id="cap${i}"></p></div><dl id="stat${i}"></dl></div>`).join('');
+  panes = [...document.querySelectorAll('.view')].map(pane);
+  $('scene').innerHTML = Object.keys(SCENE).map(s => `<option value="${s}">${SCENE[s]}</option>`).join('');
+  $('key').innerHTML = GROUPS.map(g => `<span><i style="background:rgb(${g[2].map(v => v * 255).join()});${g[0][0] === 'F' ? 'border:1px solid var(--mut)' : ''}"></i>${g[0]}</span>`).join('');
+  [0, 1].forEach(i => $('m' + i).addEventListener('change', e => { S.ids[i] = e.target.value; choose(); }));
+  $('scene').addEventListener('change', e => setScene(e.target.value));
+  ['mount','weather','frames'].forEach(i => $(i).addEventListener('change', simulate));
+  $('targets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.use = b.dataset.u; S.target = b.dataset.t; rank(); $('rank').scrollTop = 0; } });
+  $('rank').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.ids[0] = b.dataset.id; choose(); } });
+  const ro = new ResizeObserver(redraw); document.querySelectorAll('canvas').forEach(c => ro.observe(c));
+  const h = window.claude?.hot, start = d => { setScene(d?.scene in C ? d.scene : S.scene, false); if (d?.ids?.every(i => M[i]?.sim)) { S.ids = d.ids; ['mount','weather','frames'].forEach(k => $(k).value = d[k]); if (TARGET[d.use]?.some(t => t[0] === d.target)) { S.use = d.use; S.target = d.target; } choose(); } };
+  h?.snapshot?.(() => ({...S, mount:$('mount').value, weather:$('weather').value, frames:$('frames').value}));
+  h?.ready ? h.ready(start) : start(h?.data);
+}
+boot().catch(e => { $('lead').textContent = `The data did not load (${e.message}). If you opened this file from disk, run "python -m http.server" in the viewer folder and open localhost:8000.`; });
+}
+</script></body></html>

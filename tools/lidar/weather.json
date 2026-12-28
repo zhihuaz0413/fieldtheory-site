@@ -1,0 +1,7 @@
+[
+{"id":"clear","rain":0.0,"vis":null,"clutter":0.0},
+{"id":"rain","rain":10,"vis":null,"clutter":0.003},
+{"id":"heavy_rain","rain":50,"vis":null,"clutter":0.01},
+{"id":"fog","rain":0.0,"vis":0.2,"clutter":0.01},
+{"id":"dense_fog","rain":0.0,"vis":0.05,"clutter":0.05}
+]

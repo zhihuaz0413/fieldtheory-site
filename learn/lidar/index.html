@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How lidars work</title>
+<meta name="description" content="Thirteen short animations that explain how lidars measure distance and scan the world.">
+<meta name="claude:search" content="Beginner-friendly explainer of how lidar sensors work, with 13 short looping animations. Each clip has step-by-step captions that light up as it plays, an everyday comparison, strengths and weak spots. Covers pulse timing, scanning by spinning, mirrors, prisms, flash and phased arrays, and other ways to measure. Includes a distance slider, a comparison table and a glossary.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a17);--ink:light-dark(#182824,#e6efec);--mut:light-dark(#576762,#a3b5af);--line:light-dark(#dfe6e3,#2a3a35);--green:light-dark(#006b53,#4cc3a0);--tint:light-dark(#edf5f2,#182824);--band:light-dark(#006b53,#07372c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.045em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;letter-spacing:-.035em;font-weight:600}
+h3{font-size:26px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+a{color:var(--green);text-underline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.hero{background:var(--band);color:#fff;padding-block:clamp(28px,4vw,56px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin-top:18px;max-width:46ch;font-size:18px}.hero small{display:block;margin-top:14px;font-size:15px;opacity:.9}
+#film{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#f6faf8}
+nav{display:flex;gap:8px 26px;overflow-x:auto;padding-block:14px;border-bottom:1px solid var(--line);font-weight:500;font-size:16px}nav a{flex:none;text-decoration:none;padding-block:8px}
+.sec{padding-top:clamp(44px,6vw,80px)}.lead{max-width:64ch;margin-top:12px;color:var(--mut);font-size:18px}
+article{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:14px clamp(16px,3vw,44px);grid-template-areas:'f t' 'x t';grid-template-rows:auto 1fr;padding-block:clamp(26px,3.4vw,44px);border-bottom:1px solid var(--line)}figure{grid-area:f}.txt{grid-area:t}.more{grid-area:x}
+/* the page has its own title and captions, so it shows only the picture part of each clip */
+.clip{aspect-ratio:1280/546;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#f6faf8;cursor:pointer}
+.clip video{display:block;width:100%;aspect-ratio:16/9;margin-top:-6.5625%}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;font-size:14px;color:var(--mut)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.pp{flex:none;min-height:44px;min-width:44px;padding:0 4px;color:var(--green);font-size:15px;font-weight:500}
+.like{margin-top:8px;color:var(--mut)}
+ol{list-style:none;padding:0;margin-top:14px}
+ol button{display:grid;grid-template-columns:26px 1fr;gap:10px;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;align-items:start}
+ol i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--green);font:600 14px/1 Inter,sans-serif}
+ol [aria-current=true]{background:var(--tint)}ol [aria-current=true] i{background:var(--green);color:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;font-size:16px;line-height:1.4}.facts dt{color:var(--mut);font-size:14px}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;color:var(--green);font-weight:500;min-height:32px}details p{margin-top:4px}
+.try{background:var(--tint);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:clamp(26px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:center}
+.try label{font-size:22px;font-weight:600;letter-spacing:-.02em}input[type=range]{width:100%;height:44px;accent-color:var(--green)}
+.try b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.04em;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,56px);margin-top:22px}.short b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}th{font-weight:600}td:first-child{font-weight:600}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);margin-top:18px}.words div{padding:12px 0;border-bottom:1px solid var(--line)}.words dt{font-weight:600}
+ul{margin:14px 0 0;padding-left:20px;columns:2;column-gap:48px;font-size:15px}li{break-inside:avoid}ul li{margin-bottom:8px}
+footer{height:64px}:focus-visible{outline:3px solid #269e86;outline-offset:2px}
+@media(max-width:860px){.hero .w,article,.try,.words,.short{grid-template-columns:minmax(0,1fr)}ul{columns:1}
+article{grid-template-areas:'f' 't' 'x'}.facts{grid-template-columns:minmax(0,1fr)}
+table.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
+</style></head><body>
+<div style="font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;border-bottom:1px solid #dfe6e3;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="../../" style="color:#006b53;text-decoration:none;font-weight:600">← FieldTheory</a><span style="color:#576762">Free tool from FieldTheory, your hardware sourcing team in China. <a href="../../#tools" style="color:#006b53">More tools</a> · <a href="../../" style="color:#006b53">Find a supplier</a></span></div>
+
+<header class="hero"><div class="w"><div>
+<h1>How lidars work</h1>
+<p>A lidar is a tape measure made of light. It sends out a flash, waits for the echo, and turns the waiting time into a distance.</p>
+<p>Repeat that many thousands of times a second, in many directions, and the dots add up to a 3D picture.</p>
+<small>Red is always light going out. Blue is what comes back.</small></div>
+<video id="film" controls muted playsinline preload="none" poster="poster/spinning.jpg" src="videos/spinning.mp4" loop aria-label="Animation of a spinning lidar, without sound"></video>
+</div></header>
+<main class="w">
+<nav aria-label="Sections"><a href="#basics">The basic idea</a><a href="#aiming">Looking around</a><a href="#others">Other ways to measure</a><a href="#choose">Which one fits</a><a href="#glossary">Words to know</a></nav>
+<section class="sec" id="basics"><h2>The basic idea</h2>
+<p class="lead">Start here. Most lidars work this way: 130 of the 145 models in our catalog time a pulse of light. The steps beside each clip light up as it plays. Tap one to jump to it.</p>
+<div data-set="basics" data-from="0" data-to="1"></div>
+<div class="try"><div><label for="dist">Try it: how far is the wall?</label><input id="dist" type="range" min="1" max="200" value="15"><p id="dtext"></p></div><div><b id="dtime"></b><p id="dcar"></p></div></div>
+<div data-set="basics" data-from="1" data-to="3"></div></section>
+<section class="sec" id="aiming"><h2>Looking around</h2>
+<p class="lead">One beam measures one dot. The big difference between lidars is how they spread those dots over a room or a road.</p><div data-set="aim" data-from="0" data-to="9"></div></section>
+<section class="sec" id="others"><h2>Other ways to measure</h2>
+<p class="lead">Some sensors get the distance in a different way, to be cheaper, denser, or to see speed as well. You can skip this part if you only want the basics.</p><div data-set="measure" data-from="0" data-to="9"></div></section>
+<section class="sec" id="choose"><h2>Which one fits</h2>
+<table class="stack"><thead><tr><th>If you need</th><th>Look at</th><th>But know that</th><th>Example</th></tr></thead><tbody id="cmp"></tbody></table></section>
+<section class="sec" id="glossary"><h2>Words to know</h2><p class="lead">You will meet these in datasheets.</p><dl class="words" id="words"></dl></section>
+<section class="sec"><h2>How far to trust the clips</h2>
+<p class="lead">The light, the waves and the dots are calculated from real physics. The parts are drawn simply and not to scale, and values marked as examples are ours. The Mid-360 clip replays Livox’s published scan pattern, mirrored because recordings from two real units turn the other way. We could not confirm how that sensor moves its beams inside, so the clip does not show it.</p>
+<h3 style="margin-top:36px">Sources</h3><ul id="src"></ul></section>
+</main><footer></footer>
+<script>{
+// Step texts and times come from the clips themselves (source/build-page.js fills this in).
+const CLIPS={"pulsed-time-of-flight":{"note":"Slowed down 40 million times","caps":[[0,"The sensor fires a flash of light and starts a clock."],[4.1,"The light hits the wall. A little bounces back."],[6.1,"Half the travel time gives the distance."],[9.2,"A person steps in. Closer, so the echo is sooner."],[13,"A clock error of 1 nanosecond is an error of 15 cm."]]},"range-and-reflectivity":{"note":"Ideal optics, matte targets","caps":[[0,"Two walls at the same distance: one white, one black."],[2.8,"Twice as far away, only a quarter of the echo is left."],[7.6,"Past 40 m, the black wall’s echo drowns in the noise."],[12,"The white wall lasts nearly three times as far."]]},"multiple-echoes":{"note":"Slowed down 40 million times","caps":[[0,"The beam widens, so one flash can touch several things."],[3.2,"Here a raindrop, a panel and a wall each send an echo."],[6.8,"Good sensors report more than one of them."],[9.6,"Now slide the wall up behind the panel."],[12.6,"The echoes merge into a ghost point in empty air."]]},"spinning":{"note":"Really about 10 turns a second","caps":[[0,"16 lasers are stacked up, each at its own fixed tilt."],[2.8,"The head turns. Each laser draws one ring."],[8.8,"One full turn, and the robot has looked all around."],[11.4,"This is what it gets: points in space, not a photo."],[14.2,"Thin things can hide in the gaps between rings."]]},"moving-mirror":{"note":"Below: dark is near, pale is far","caps":[[0,"The lasers sit still. Only a small mirror turns."],[3,"Turn the mirror 1°, and the beam swings 2°."],[6,"A column of 128 lasers paints the view in one sweep."],[9.2,"Another design rocks one tiny mirror both ways."],[12.4,"Then a few beams can draw the view, line by line."]]},"spinning-prisms":{"note":"Speeds from a Livox research prototype","caps":[[0,"One laser shines through two wedges of glass."],[2.4,"Each wedge pushes the beam aside, like a prism."],[5.2,"They spin at different speeds, and the beam draws petals."],[9.2,"The petals never quite repeat, so the gaps close."],[14.2,"The longer it looks, the more detail it gets."]]},"livox-mid-360":{"note":"Replays Livox’s published scan pattern","caps":[[0,"Four lasers race around, about 180 turns a second."],[3.6,"Their tilt keeps changing, so every lap is different."],[7.4,"One frame, a tenth of a second: a thin picture."],[11.2,"Stand still for a second, and the gaps fill in."],[15.2,"It looks mostly up, so it sees little of the floor."]]},"flash":{"note":"Simplified to 48 × 36 pixels","caps":[[0,"Nothing moves. One wide flash fills the whole view."],[3.6,"Every pixel on the chip runs its own stopwatch."],[6,"Near things answer first, far things last."],[8.4,"But all pixels share the light, so it cannot see far."],[11.2,"Lighting one zone at a time gives each more light."]]},"optical-phased-array":{"note":"Computed wave pattern","caps":[[0,"Many tiny light sources sit in a row on a chip."],[2.8,"Start each one slightly later, and the beam tilts."],[6.6,"Nothing moves, so it can jump anywhere at once."],[11,"The catch: the sources must sit extremely close."],[14,"A little too far apart, and stray beams appear."]]},"photon-counting":{"note":"Simulated photon arrivals","caps":[[0,"This detector clicks when one grain of light lands on it."],[3,"Sunlight sets it off too, so one click proves nothing."],[6,"So it fires again and again, and tallies every click."],[9,"Sunlight clicks are random. Echo clicks pile up."],[12.2,"The tallest pile marks the wall: 150 ns, or 22.5 m."]]},"triangulation":{"note":"Example: 5 cm between laser and lens","caps":[[0,"No clock here. A camera watches where the laser spot lands."],[2.8,"Move the wall away, and the spot slides along the chip."],[6.8,"But each extra metre moves it less than the one before."],[10.4,"So far things blur together. This suits small rooms."]]},"phase-shift":{"note":"Slowed down 100 million times","caps":[[0,"The laser stays on and pulses softly, bright and dim."],[2.6,"The farther the wall, the later the returning wave."],[6.2,"But waves repeat, so several distances look the same."],[10,"A second, faster wave gives a different set of guesses."],[13.2,"Only one guess is on both lists: 5.3 m."]]},"fmcw":{"note":"Example: car 60 m away","caps":[[0,"The laser never stops. Its pitch glides up, then down."],[3.2,"The echo is late, so it plays an earlier pitch: a gap."],[6.2,"Both gaps are equal, so the car is still. Gap = distance."],[9.2,"A car driving closer squeezes the echo to a higher pitch."],[13.2,"Now the gaps differ. That difference is the speed."]]}};
+// file: [heading, comparison, good at, weak at, found in, details]
+const T={
+'pulsed-time-of-flight':['Time a light pulse','Like shouting at a cliff and timing the echo.','Long range, works day and night','Needs a very fast clock','Most robot and car lidars','Distance = speed of light × time ÷ 2. Light covers 30 cm in a nanosecond, a billionth of a second. The trip is there and back, so 1 ns of error is 15 cm.'],
+'range-and-reflectivity':['Far and dark things vanish','Like a torch at night: white walls show up, black coats do not.','Bright things nearby','Black, distant or tilted surfaces','Every lidar','The echo shrinks with the square of the distance. So 8 times the reflectivity gives only √8 = 2.8 times the range. The Livox Mid-40 is rated for 90 m on a 10% target and 260 m on an 80% one. When you compare sensors, compare the 10% figure.'],
+'multiple-echoes':['One flash, several echoes','Like a torch beam that catches a fence and the house behind it.','Seeing past rain and through fences','Edges, where false dots can appear','Any sensor that reports two or more returns','Two surfaces blur into one when they sit closer together than about half the length of the pulse. The pulse here lasts about 7.5 ns, or 2.2 m of light. Shorter pulses separate closer surfaces.'],
+'spinning':['Spin the whole head','Like a lighthouse with a stack of lamps.','A full circle, the same way every turn','Gaps between the rings, and a heavy moving part','Velodyne VLP-16, shown here','16 lasers, 2° apart, from −15° to +15°. On a wall 10 m away, neighbouring rings are 35 cm apart. More lasers mean smaller gaps and a higher price.'],
+'moving-mirror':['Move only a mirror','Like catching sunlight on a watch face and swinging the spot along a wall.','Long range and a dense picture in one direction','A window of about 120°, not a full circle','Hesai AT128 (turning mirror), RoboSense M1 (tiny mirror)','A mirror doubles the angle: turn it 60° and the beam swings 120°. A turning mirror needs one laser per line. A tiny mirror that rocks both ways needs only a few lasers, but each covers a small patch, and the patches must be stitched together.'],
+'spinning-prisms':['Spin two glass wedges','Like the toy that draws flowers with turning wheels.','Fine detail when it stands still','A single quick look is thin','Livox Mid-40 and relatives','Each wedge bends the beam about 9°. The bends add up or cancel as the wedges turn. In Livox’s own test, half of the view was covered after 0.3 s and 90% after 0.8 s.'],
+'livox-mid-360':['Livox Mid-360: the same idea, all the way round','Like painting a room with quick strokes that never land in the same place.','A full circle from one small sensor','The floor close to the robot','Many small robots','It measures 200,000 dots a second and looks from 7° below level to 52° above. Mounted level at 1 m, its lowest beam meets the floor about 8 m away. Tilting it or mounting it upside down brings the floor into view.'],
+'flash':['Light everything at once','Like a camera flash, with a stopwatch in every pixel.','Close range, a wide view, nothing to wear out','Short range','RoboSense E1R, which lights zones','The E1R sees 120° × 90°, but only 30 m on a 10% target. Lighting one zone after another puts more light on each part of the scene.'],
+'optical-phased-array':['Steer with timing alone','Like a row of people starting a stadium wave one after the other.','In theory: tiny, solid and very fast','Hard to build','Research: a 2020 review found no product on sale','The beam tilts by the angle whose sine is delay step ÷ spacing, both counted in light waves. To cover ±30° without stray beams, the sources must sit less than one light wave apart, about a thousandth of a millimetre.'],
+'photon-counting':['Count single photons','Like guessing the bus timetable by noting every arrival for a month.','Many measuring points on one ordinary chip','Bright sunlight','Ouster sensors, RoboSense E1R','A photon is the smallest grain of light. The detectors are called SPADs. This is still pulse timing, repeated many times and added up in a histogram.'],
+'triangulation':['Watch the spot move','Like judging distance with two eyes.','Very low price, small rooms','Error grows fast with distance','Low-cost 2D scanners such as the RPLIDAR A1','Twice the distance means four times the error. The RPLIDAR A1 is rated at 1% error up to 3 m and 2.5% beyond 5 m. Real sensors locate the spot to a fraction of a pixel.'],
+'phase-shift':['Compare two waves','Like a minute hand: it shows the minute, but not the hour. You need another hand for that.','Short range without a very fast clock','Distances that look alike','Hokuyo URG, a small 2D scanner','The laser’s brightness rises and falls about 50 million times a second. The first wave fits again every 3.2 m, the second every 2.8 m. Together they agree again only at 22.5 m, far beyond this sensor’s 4 m range.'],
+'fmcw':['Glide the laser’s pitch','Like a siren that sounds higher as it drives towards you.','Distance and speed in one go, ignores sunlight','Few suppliers so far','Aeva Atlas','This is called FMCW. The average of the two gaps gives the distance, and their difference gives the speed. At the usual 1550 nm, 10 m/s shifts the echo by 12.9 MHz. It only sees motion towards or away from the sensor.'],
+};
+const sets={basics:['pulsed-time-of-flight','range-and-reflectivity','multiple-echoes'],aim:['spinning','moving-mirror','spinning-prisms','livox-mid-360','flash','optical-phased-array'],measure:['photon-counting','triangulation','phase-shift','fmcw']};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const row=f=>{const [h,like,good,weak,where,more]=T[f],k=CLIPS[f];return `<article id="${f}"><figure><div class="clip"><video muted loop playsinline preload="none" poster="poster/${f}.jpg" data-src="videos/${f}.mp4" aria-label="${esc(h)}"></video></div><figcaption><span>${esc(k.note)}</span><button class="pp" type="button" aria-label="Play or pause: ${esc(h)}">Play</button></figcaption></figure>
+<div class="txt"><h3>${esc(h)}</h3><p class="like">${esc(like)}</p><ol>${k.caps.map(([t,s],i)=>`<li><button type="button" data-t="${t}"><i>${i+1}</i><span>${esc(s)}</span></button></li>`).join('')}</ol></div>
+<div class="more"><dl class="facts"><div><dt>Good at</dt><dd>${esc(good)}</dd></div><div><dt>Weak at</dt><dd>${esc(weak)}</dd></div><div><dt>Found in</dt><dd>${esc(where)}</dd></div></dl><details><summary>The numbers</summary><p>${esc(more)}</p></details></div></article>`};
+for(const d of document.querySelectorAll('[data-set]'))d.innerHTML=sets[d.dataset.set].slice(+d.dataset.from,+d.dataset.to).map(row).join('');
+// Fetch each clip whole as the reader gets near it, so that jumping to a step works on any host.
+const load=v=>{if(!v.dataset.src)return v._l;const u=v.dataset.src;delete v.dataset.src;return v._l=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(b)}).catch(()=>{v.src=u})};
+const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){near.unobserve(e.target);load(e.target)}},{rootMargin:'700px'});
+for(const v of document.querySelectorAll('.clip video'))near.observe(v);
+for(const a of document.querySelectorAll('article')){
+  const v=a.querySelector('video'),pp=a.querySelector('.pp'),st=[...a.querySelectorAll('ol button')],ts=st.map(b=>+b.dataset.t);
+  const mark=()=>{let n=0;ts.forEach((t,i)=>{if(v.currentTime>=t-.05)n=i});st.forEach((b,i)=>b.setAttribute('aria-current',i===n))};
+  const flip=()=>{if(v.paused)Promise.resolve(load(v)).then(()=>v.play()).catch(()=>{});else v.pause()};
+  pp.onclick=flip;a.querySelector('.clip').onclick=flip;
+  v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);
+  v.addEventListener('play',()=>{pp.textContent='Pause';delete v.dataset.held});
+  v.addEventListener('pause',()=>{pp.textContent='Play';if(v.dataset.auto)delete v.dataset.auto;else v.dataset.held=1});
+  st.forEach((b,i)=>b.onclick=()=>{const go=()=>{v.currentTime=ts[i]+.02;v.play().catch(()=>{})};if(v.readyState)go();else{v.addEventListener('loadedmetadata',go,{once:true});load(v)}});
+}
+// Clips play while they are on screen. A pause by the reader is respected.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target.firstElementChild;if(e.isIntersecting){v.dataset.seen=1;if(!v.dataset.held)Promise.resolve(load(v)).then(()=>{if(v.dataset.seen&&!v.dataset.held)v.play().catch(()=>{})})}else{delete v.dataset.seen;if(!v.paused){v.dataset.auto=1;v.pause()}}}},{threshold:.5});
+  for(const c of document.querySelectorAll('.clip'))io.observe(c);
+}
+const $=i=>document.getElementById(i),dist=$('dist'),show=()=>{const d=+dist.value,ns=2*d/.299792458;$('dtext').textContent=`The wall is ${d} m away, so the light travels ${2*d} m.`;$('dtime').textContent=`${ns<100?ns.toFixed(0):Math.round(ns/10)*10} ns`;$('dcar').textContent=`That is how long the echo takes. A car at 100 km/h moves only ${(ns*1e-9*27.778*1e3).toPrecision(1)} mm in that time.`};
+dist.addEventListener('input',show);show();
+const L=['','Look at','But know that','Example'];
+$('cmp').innerHTML=[
+['To see all around','Spinning head','Thin things can slip between the rings','Velodyne VLP-16'],
+['To see all around, small and light','Shifting pattern','One quick look is thin, and dots must be added up','Livox Mid-360'],
+['To see far ahead','Moving mirror','You need several to cover a full circle','Hesai AT128'],
+['No blind spots close by','Zone flash','Range is short','RoboSense E1R'],
+['The lowest price indoors','Triangulation scanner','It sees one flat slice, up to about 12 m','RPLIDAR A1'],
+['The speed of every dot','FMCW','Few companies make them','Aeva Atlas'],
+].map(r=>'<tr>'+r.map((c,i)=>`<td${i?` data-l="${L[i]}"`:''}>${esc(c)}</td>`).join('')+'</tr>').join('');
+$('words').innerHTML=[
+['Point cloud','All the dots a lidar has measured, seen together.'],
+['Range at 10%','How far it sees something nearly black. This is the honest number for comparing sensors.'],
+['Channels or lines','How many laser lines are stacked on top of each other. More lines, smaller gaps.'],
+['Field of view','How wide and how tall the sensor sees, in degrees.'],
+['Frame rate','How many full pictures it takes per second, often 10.'],
+['Dual return','It reports two echoes per flash, which helps in rain and at edges.'],
+['905 nm','The usual laser colour, invisible to us. Detectors are cheap, but eye-safety rules limit the power.'],
+['1550 nm','A laser colour that may be used at higher power, which can mean more range. Detectors cost more, and water in the air absorbs more of it.'],
+['MEMS','A tiny mirror on a chip that rocks to steer the beam.'],
+['Solid-state','Nothing moves inside. “Hybrid solid-state” means a small mirror still moves.'],
+].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('src').innerHTML=[
+['Li and Ibanez-Guzman, Lidar for Autonomous Driving (2020)','https://arxiv.org/pdf/2004.08467'],['Understanding the physics of coherent LiDAR','https://arxiv.org/pdf/2011.05313'],['Kawata et al., the Hokuyo URG scanner (IROS 2005)','https://www.roboken.iit.tsukuba.ac.jp/~ohya/pdf/IROS2005-KWT.pdf'],['Ouster, How multi-beam flash lidar works','https://ouster.com/blog/how-multi-beam-flash-lidar-works/'],['Waveshare, RPLIDAR A1','https://www.waveshare.com/wiki/RPLIDAR_A1'],['Velodyne VLP-16 user manual','https://usermanual.wiki/Pdf/VLP16Manual.1719942037/help'],['Hesai, solid-state and hybrid solid-state lidar','https://www.hesaitech.com/?p=1752'],['Hesai AT128 specifications','https://www.hesaitech.com/?p=6006'],['RoboSense M1','https://robosense.ai/en/RS-LiDAR-M1'],['Liu, Yuan and Zhang, Low-cost retina-like robotic lidars','https://arxiv.org/pdf/2006.11034'],['Livox Mid-40 specifications','https://livoxtech.com/mid-40-and-mid-100/specs'],['Livox Mid-360 specifications','https://www.livoxtech.com/mid-360/specs'],['Livox scan patterns (MIT, copyright 2021 Livox)','https://github.com/Livox-SDK/livox_laser_simulation/tree/main/scan_mode'],['RoboSense E1R','https://www.robosense.ai/en/rslidar/E1R'],['On the performance of optical phased array technology','https://arxiv.org/pdf/2007.12265'],['Aeva Atlas','https://www.aeva.com/atlas/'],
+].map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
+}</script></body></html>
